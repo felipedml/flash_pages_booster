@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teoria da Literatura — Plataforma AVA Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Hanken+Grotesk:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0c0a08;--s:#18140f;--s2:#221d16;--s3:#2e271e;--tx:#f0e8d8;--mu:#9a8f7e;--fa:#3a332a;--go:#c9a227;--gl:#e8c85a;--gd:#8b6914;--te:#2dd4bf;--co:#f04020;--r:8px;--r2:16px;--r3:24px;--nh:60px}
+html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;line-height:1.6}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 15% 20%,rgba(201,162,39,.09),transparent),radial-gradient(ellipse 50% 60% at 85% 15%,rgba(45,212,191,.07),transparent),radial-gradient(ellipse 70% 40% at 50% 85%,rgba(201,162,39,.06),transparent)}
+#pbar{position:fixed;top:var(--nh);left:0;height:2px;background:linear-gradient(90deg,var(--go),var(--te));z-index:99;width:0%;transition:width .15s linear}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(12,10,8,.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,162,39,.13);padding:0 max(18px,4vw);height:var(--nh);display:flex;align-items:center;gap:6px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--go);letter-spacing:.06em;text-decoration:none;margin-right:auto}
+.logo span{color:var(--te);font-style:italic}
+.nav-links{display:flex;gap:2px}
+.nb{background:none;border:none;color:var(--mu);font-family:'Hanken Grotesk',sans-serif;font-size:.73rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;padding:6px 11px;border-radius:var(--r);transition:all .2s}
+.nb:hover{color:var(--go);background:rgba(201,162,39,.08)}
+.nb.active{color:var(--go);background:rgba(201,162,39,.1)}
+.hamburger{display:none;background:none;border:1px solid var(--fa);color:var(--mu);padding:6px 9px;border-radius:var(--r);cursor:pointer}
+.mmenu{display:none;position:fixed;top:var(--nh);left:0;right:0;background:rgba(14,11,8,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--fa);z-index:99;padding:10px 16px;flex-direction:column;gap:3px}
+.mmenu.open{display:flex}
+.mmenu .nb{text-align:left;padding:9px 12px;font-size:.82rem}
+.page{display:none;position:relative;z-index:1;min-height:calc(100vh - var(--nh));padding-top:calc(var(--nh) + 16px)}
+.page.active{display:block}
+/* HERO */
+.hero{padding:56px max(22px,5vw) 44px;max-width:860px;margin:0 auto;text-align:center}
+.eyebrow-badge{display:inline-flex;align-items:center;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--go);border:1px solid rgba(201,162,39,.25);padding:5px 16px;border-radius:100px;margin-bottom:26px}
+h1.display{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,6vw,3.6rem);font-weight:700;line-height:1.08;letter-spacing:-.015em;margin-bottom:16px}
+h1.display em{font-style:italic;color:var(--go)}
+.hero-sub{font-size:.95rem;color:var(--mu);max-width:560px;margin:0 auto 32px;line-height:1.75}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn-p{display:inline-flex;align-items:center;gap:7px;background:var(--go);color:#0c0a08;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:.86rem;padding:12px 26px;border-radius:var(--r);border:none;cursor:pointer;transition:all .25s;text-decoration:none}
+.btn-p:hover{background:var(--gl);transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,162,39,.2)}
+.btn-g{display:inline-flex;align-items:center;gap:7px;background:transparent;color:var(--mu);font-family:'Hanken Grotesk',sans-serif;font-size:.86rem;padding:12px 20px;border-radius:var(--r);border:1px solid var(--fa);cursor:pointer;transition:all .25s}
+.btn-g:hover{border-color:var(--go);color:var(--go)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--fa);border:1px solid var(--fa);border-radius:var(--r2);overflow:hidden;max-width:520px;margin:40px auto 0}
+.stat{background:var(--s);padding:20px;text-align:center}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;color:var(--go)}
+.stat-l{font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);margin-top:3px}
+/* LAYOUT */
+.wrap{padding:0 max(18px,4vw);max-width:1080px;margin:0 auto}
+.section{padding:56px 0}
+.sec-head{text-align:center;margin-bottom:40px}
+.eyebrow{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--te);margin-bottom:9px}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:600;line-height:1.2}
+h2 span{color:var(--go)}
+.lead{color:var(--mu);max-width:540px;margin:.6rem auto 0;font-size:.9rem}
+/* TIMELINE */
+.tl{position:relative;max-width:760px;margin:0 auto}
+.tl::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,rgba(201,162,39,.35) 8%,rgba(201,162,39,.35) 92%,transparent);transform:translateX(-50%)}
+.tl-row{display:grid;grid-template-columns:1fr 26px 1fr;gap:0 14px;margin-bottom:28px;align-items:start}
+.tl-l{grid-column:1;text-align:right}
+.tl-r{grid-column:3}
+.tl-c{grid-column:2;display:flex;justify-content:center;padding-top:9px}
+.tl-dot{width:11px;height:11px;background:var(--go);border-radius:50%;border:2px solid var(--bg);flex-shrink:0;box-shadow:0 0 10px rgba(201,162,39,.4)}
+.tl-card{background:var(--s);border:1px solid var(--fa);border-radius:var(--r2);padding:16px 18px;cursor:pointer;transition:all .22s}
+.tl-card:hover{border-color:rgba(201,162,39,.35);background:var(--s2);transform:translateY(-2px)}
+.tl-era{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--te);margin-bottom:4px}
+.tl-name{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;margin-bottom:3px}
+.tl-desc{font-size:.76rem;color:var(--mu)}
+/* MODULE CARDS */
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.mc{background:var(--s);border:1px solid var(--fa);border-radius:var(--r2);overflow:hidden;cursor:pointer;transition:all .28s;position:relative}
+.mc::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(201,162,39,.07),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.mc:hover::before{opacity:1}
+.mc:hover{border-color:rgba(201,162,39,.3);transform:translateY(-3px);box-shadow:0 10px 34px rgba(0,0,0,.3)}
+.mc-h{padding:18px 20px;border-bottom:1px solid var(--fa);display:flex;align-items:flex-start;gap:10px}
+.mc-num{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--gd);opacity:.7;margin-top:2px;flex-shrink:0}
+.mc-era{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--te);margin-bottom:4px}
+.mc-title{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600}
+.mc-b{padding:13px 20px 18px}
+.mc-desc{font-size:.8rem;color:var(--mu);line-height:1.62;margin-bottom:10px}
+.mc-tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:.6rem;background:rgba(201,162,39,.08);color:var(--go);border:1px solid rgba(201,162,39,.18);padding:2px 8px;border-radius:100px}
+/* PAGE HERO */
+.ph{background:var(--s);border-bottom:1px solid var(--fa);padding:36px max(18px,4vw);text-align:center}
+.ph .eyebrow{display:block;margin-bottom:8px}
+.ph h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,4vw,2.3rem);font-weight:700}
+.ph p{color:var(--mu);max-width:580px;margin:.6rem auto 0;font-size:.86rem}
+/* CORRENTES */
+.cl{display:flex;flex-direction:column;gap:2px}
+.cr{background:var(--s);border:1px solid var(--fa);border-radius:var(--r);overflow:hidden}
+.cr>summary{padding:12px 18px;list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer;transition:background .2s}
+.cr>summary::-webkit-details-marker{display:none}
+.cr>summary:hover{background:var(--s2)}
+.cr[open]>summary{background:var(--s2);border-bottom:1px solid var(--fa)}
+.cr-num{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--gd);width:24px;flex-shrink:0}
+.cr-name{font-family:'Cormorant Garamond',serif;font-size:.97rem;font-weight:600;flex:1}
+.cr-per{font-size:.68rem;color:var(--mu);white-space:nowrap}
+.cr-arr{color:var(--fa);font-size:.72rem;transition:transform .22s}
+.cr[open] .cr-arr{transform:rotate(180deg);color:var(--go)}
+.cr-body{padding:16px 20px;font-size:.82rem;color:var(--mu);line-height:1.72}
+/* MODAL */
+.ov{display:none;position:fixed;inset:0;background:rgba(6,4,2,.88);z-index:200;backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:16px}
+.ov.open{display:flex}
+.modal{background:var(--s);border:1px solid rgba(201,162,39,.22);border-radius:var(--r3);max-width:660px;width:100%;max-height:88vh;overflow-y:auto;position:relative}
+.mh{padding:24px 28px 16px;border-bottom:1px solid var(--fa);position:sticky;top:0;background:var(--s);z-index:1}
+.mc-btn{position:absolute;right:14px;top:14px;background:var(--s2);border:none;color:var(--mu);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center;transition:all .18s}
+.mc-btn:hover{color:var(--tx);background:var(--fa)}
+.m-era{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--te);margin-bottom:6px}
+.m-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;margin-bottom:5px}
+.m-per{font-size:.77rem;color:var(--mu)}
+.mb{padding:20px 28px 28px}
+.ms{margin-bottom:22px}
+.ms-h{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--go);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.ms-h::after{content:'';flex:1;height:1px;background:rgba(201,162,39,.14)}
+.mp{font-size:.84rem;color:var(--mu);line-height:1.78;margin-bottom:8px}
+.pill{display:inline-flex;align-items:baseline;gap:5px;background:var(--s2);border:1px solid var(--fa);border-radius:var(--r);padding:6px 11px;margin:3px;font-size:.78rem}
+.pill strong{color:var(--go)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.badge{background:rgba(45,212,191,.09);border:1px solid rgba(45,212,191,.2);color:var(--te);padding:3px 10px;border-radius:100px;font-size:.7rem;font-weight:500}
+/* TABS */
+.tabs{display:flex;gap:4px;background:var(--s);border:1px solid var(--fa);border-radius:var(--r);padding:4px;max-width:680px;margin:0 auto 32px;flex-wrap:wrap}
+.tab{flex:1;background:none;border:none;color:var(--mu);font-family:'Hanken Grotesk',sans-serif;font-size:.76rem;font-weight:500;padding:7px 8px;border-radius:6px;cursor:pointer;transition:all .18s;white-space:nowrap}
+.tab:hover{color:var(--tx)}
+.tab.active{background:var(--s2);color:var(--go)}
+.tp{display:none}
+.tp.active{display:block}
+/* INFO CARDS */
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ic{background:var(--s);border:1px solid var(--fa);border-radius:var(--r2);padding:20px}
+.ic h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;margin-bottom:10px;color:var(--go)}
+.ic p,.ic li{font-size:.82rem;color:var(--mu);line-height:1.72}
+.ic ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.ic ul li::before{content:'→ ';color:var(--te)}
+.ic strong{color:var(--tx)}
+/* GLOSS */
+.gs{width:100%;background:var(--s);border:1px solid var(--fa);border-radius:var(--r);padding:11px 16px;color:var(--tx);font-family:'Hanken Grotesk',sans-serif;font-size:.88rem;margin-bottom:20px;outline:none;transition:border-color .2s}
+.gs:focus{border-color:rgba(201,162,39,.4)}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:9px}
+.gi{background:var(--s);border:1px solid var(--fa);border-radius:var(--r2);overflow:hidden}
+.gi>summary{padding:12px 16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:.84rem}
+.gi>summary::-webkit-details-marker{display:none}
+.gi>summary strong{color:var(--go);font-weight:500}
+.gi>summary span{color:var(--fa);transition:transform .18s}
+.gi[open]>summary span{transform:rotate(45deg);color:var(--go)}
+.gi[open]>summary{border-bottom:1px solid var(--fa)}
+.gd{padding:11px 16px 14px;font-size:.79rem;color:var(--mu);line-height:1.7}
+/* QUIZ */
+.qw{max-width:660px;margin:0 auto}
+.qb{background:var(--s);border:1px solid var(--fa);border-radius:var(--r2);padding:26px 28px}
+.qc{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--mu)}
+.qpt{height:3px;background:var(--fa);border-radius:100px;margin:9px 0 18px;overflow:hidden}
+.qpf{height:100%;background:linear-gradient(90deg,var(--go),var(--te));border-radius:100px;transition:width .4s ease}
+.qq{font-family:'Cormorant Garamond',serif;font-size:1.18rem;font-weight:600;line-height:1.42;margin-bottom:20px}
+.qo-list{display:grid;gap:8px}
+.qo{background:var(--s2);border:1px solid var(--fa);border-radius:var(--r);padding:11px 15px;cursor:pointer;transition:all .18s;text-align:left;font-family:'Hanken Grotesk',sans-serif;font-size:.84rem;color:var(--tx);line-height:1.45}
+.qo:hover:not(:disabled){border-color:rgba(201,162,39,.3);background:var(--s3)}
+.qo.correct{border-color:var(--te);background:rgba(45,212,191,.08);color:var(--te)}
+.qo.wrong{border-color:var(--co);background:rgba(240,64,32,.07);color:#f88}
+.qo:disabled{cursor:default}
+.qf{margin-top:12px;padding:12px 15px;border-radius:var(--r);font-size:.81rem;display:none;line-height:1.62}
+.qf.show{display:block}
+.qf.ok{background:rgba(45,212,191,.07);border:1px solid rgba(45,212,191,.2);color:var(--te)}
+.qf.err{background:rgba(240,64,32,.07);border:1px solid rgba(240,64,32,.2);color:#f88}
+.qnav{display:flex;justify-content:flex-end;margin-top:20px}
+.qs{text-align:center;padding:32px 16px}
+.qs-n{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:700;color:var(--go);display:block;margin-bottom:7px}
+.qs-m{font-size:.95rem;color:var(--mu);margin-bottom:22px;line-height:1.55}
+/* ABOUT */
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.fl{list-style:none;display:flex;flex-direction:column;gap:13px;margin-top:24px}
+.fi{display:flex;gap:12px;align-items:flex-start}
+.fic{width:34px;height:34px;flex-shrink:0;background:rgba(201,162,39,.09);border:1px solid rgba(201,162,39,.2);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.fit h4{font-size:.86rem;font-weight:500;margin-bottom:2px}
+.fit p{font-size:.77rem;color:var(--mu);line-height:1.45}
+.rl{list-style:none;display:flex;flex-direction:column;gap:7px}
+.rl li{font-size:.78rem;color:var(--mu);line-height:1.55;padding-left:10px;border-left:2px solid var(--fa)}
+.rl li em{font-style:italic;color:var(--tx)}
+/* REVEAL */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:none}
+footer{background:var(--s);border-top:1px solid var(--fa);padding:24px max(18px,4vw);text-align:center;position:relative;z-index:1;margin-top:36px}
+footer p{font-size:.74rem;color:var(--mu);line-height:1.65}
+footer strong{color:var(--go)}
+:focus-visible{outline:2px solid var(--go);outline-offset:3px;border-radius:4px}
+@media(max-width:740px){
+  .nav-links{display:none}
+  .hamburger{display:block}
+  .tl::before{left:10px}
+  .tl-row{grid-template-columns:20px 1fr;gap:0 10px}
+  .tl-l{display:none!important}
+  .tl-r,.tl-row:nth-child(even) .tl-r{display:block!important;grid-column:2}
+  .tl-row:nth-child(even) .tl-l{display:none!important}
+  .tl-c{grid-column:1;padding-top:9px}
+  .ag,.c2{grid-template-columns:1fr}
+  .tabs{flex-direction:column}
+  .cr-per{display:none}
+  .mh,.mb{padding-left:18px;padding-right:18px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<div id="pbar" role="progressbar"></div>
+<nav aria-label="Navegação">
+  <a class="logo" href="#" onclick="showPage('home');return false">Teoria<span>Lit</span></a>
+  <div class="nav-links" role="menubar">
+    <button class="nb active" onclick="showPage('home')">Início</button>
+    <button class="nb" onclick="showPage('correntes')">Correntes</button>
+    <button class="nb" onclick="showPage('modulos')">Módulos</button>
+    <button class="nb" onclick="showPage('glossario')">Glossário</button>
+    <button class="nb" onclick="showPage('quiz')">Quiz</button>
+    <button class="nb" onclick="showPage('sobre')">Sobre</button>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+</nav>
+<div class="mmenu" id="mm">
+  <button class="nb" onclick="showPage('home');toggleMenu()">Início</button>
+  <button class="nb" onclick="showPage('correntes');toggleMenu()">Correntes</button>
+  <button class="nb" onclick="showPage('modulos');toggleMenu()">Módulos</button>
+  <button class="nb" onclick="showPage('glossario');toggleMenu()">Glossário</button>
+  <button class="nb" onclick="showPage('quiz');toggleMenu()">Quiz</button>
+  <button class="nb" onclick="showPage('sobre');toggleMenu()">Sobre</button>
+</div>
+<main>
+<!-- HOME -->
+<div class="page active" id="page-home">
+<section class="hero">
+  <div class="eyebrow-badge">✦ Plataforma AVA Premium · Graduação e Pós-Graduação</div>
+  <h1 class="display">Os Alicerces da<br><em>Teoria da Literatura</em></h1>
+  <p class="hero-sub">De Platão e Aristóteles à Desconstrução de Derrida e à Pós-Crítica contemporânea — experiência de aprendizado imersiva, rigorosa e academicamente fundamentada para estudantes de Letras.</p>
+  <div class="hero-ctas">
+    <button class="btn-p" onclick="showPage('correntes')">Explorar Correntes →</button>
+    <button class="btn-g" onclick="showPage('modulos')">Ver Módulos</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-n" id="cn">0</div><div class="stat-l">Correntes Críticas</div></div>
+    <div class="stat"><div class="stat-n" id="ca">0</div><div class="stat-l">Anos de Teoria</div></div>
+    <div class="stat"><div class="stat-n" id="ct">0</div><div class="stat-l">Teóricos-Chave</div></div>
+  </div>
+</section>
+<div class="wrap">
+<section class="section">
+  <div class="sec-head">
+    <div class="eyebrow">Linha do Tempo</div>
+    <h2>2.500 Anos de <span>Pensamento Literário</span></h2>
+    <p class="lead">De Platão à Inteligência Artificial. Clique em qualquer item para ver o conteúdo completo.</p>
+  </div>
+  <div class="tl" id="tl-home"></div>
+</section>
+<section class="section">
+  <div class="sec-head rv">
+    <div class="eyebrow">Módulos de Estudo</div>
+    <h2>Quatro Pilares do <span>Conhecimento</span></h2>
+    <p class="lead">Organize seu estudo pelas grandes áreas que estruturam a disciplina.</p>
+  </div>
+  <div class="mg">
+    <div class="mc rv" onclick="showPage('correntes')" role="button" tabindex="0">
+      <div class="mc-h"><span class="mc-num">01</span><div><div class="mc-era">Partes I–VI · 30 correntes</div><div class="mc-title">Correntes Críticas</div></div></div>
+      <div class="mc-b"><p class="mc-desc">De Platão e Aristóteles ao Modernismo Brasileiro e à Pós-Crítica — 30 correntes que moldaram 25 séculos de teoria literária ocidental e brasileira.</p>
+      <div class="mc-tags"><span class="tag">Aristóteles</span><span class="tag">Bakhtin</span><span class="tag">Drummond</span><span class="tag">Derrida</span><span class="tag">Said</span></div></div>
+    </div>
+    <div class="mc rv" onclick="showPage('modulos')" role="button" tabindex="0">
+      <div class="mc-h"><span class="mc-num">02</span><div><div class="mc-era">Partes III &amp; IV</div><div class="mc-title">Criação &amp; Análise</div></div></div>
+      <div class="mc-b"><p class="mc-desc">Práxis criativa, elementos estruturais da narrativa, narratologia de Genette, close reading e protocolos de leitura crítica aplicada.</p>
+      <div class="mc-tags"><span class="tag">Close Reading</span><span class="tag">Narratologia</span><span class="tag">Genette</span></div></div>
+    </div>
+    <div class="mc rv" onclick="showPage('glossario')" role="button" tabindex="0">
+      <div class="mc-h"><span class="mc-num">03</span><div><div class="mc-era">Conceitos Essenciais</div><div class="mc-title">Glossário Crítico</div></div></div>
+      <div class="mc-b"><p class="mc-desc">Mímesis, literariedade, dialogismo, desconstrução, différance, intertextualidade — 30+ conceitos pesquisáveis em tempo real.</p>
+      <div class="mc-tags"><span class="tag">30+ conceitos</span><span class="tag">Pesquisável</span></div></div>
+    </div>
+    <div class="mc rv" onclick="showPage('quiz')" role="button" tabindex="0">
+      <div class="mc-h"><span class="mc-num">04</span><div><div class="mc-era">Avaliação Interativa</div><div class="mc-title">Quiz Comentado</div></div></div>
+      <div class="mc-b"><p class="mc-desc">15 questões de nível ENADE e concursos públicos em Letras. Gabarito imediato com explicação detalhada de cada resposta.</p>
+      <div class="mc-tags"><span class="tag">15 questões</span><span class="tag">Gabarito comentado</span></div></div>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+<!-- CORRENTES -->
+<div class="page" id="page-correntes">
+  <div class="ph"><span class="eyebrow">Partes I–VI · 30 Correntes Críticas</span><h2>Das Poéticas Clássicas ao Modernismo Brasileiro</h2><p>Clique em qualquer corrente para expandir. Use "Ver conteúdo completo" para o painel detalhado.</p></div>
+  <div class="wrap"><section class="section"><div class="cl" id="cl"></div></section></div>
+</div>
+<!-- MÓDULOS -->
+<div class="page" id="page-modulos">
+  <div class="ph"><span class="eyebrow">Partes III, IV, V, VI &amp; VII</span><h2>Módulos de Estudo Aprofundado</h2><p>Criação literária, análise textual, estilística, crítica brasileira, pesquisa e práticas pedagógicas.</p></div>
+  <div class="wrap"><section class="section">
+    <div class="tabs" role="tablist">
+      <button class="tab active" onclick="switchTab('criacao',this)">Criação</button>
+      <button class="tab" onclick="switchTab('analise',this)">Análise</button>
+      <button class="tab" onclick="switchTab('brasil',this)">Crítica BR</button>
+      <button class="tab" onclick="switchTab('pesquisa',this)">Pesquisa</button>
+      <button class="tab" onclick="switchTab('ensino',this)">Ensino</button>
+      <button class="tab" onclick="switchTab('estilistica',this)">Estilística</button>
+    </div>
+    <div class="tp active" id="tp-criacao"><div class="c2">
+      <div class="ic"><h3>Práxis Criativa</h3><p>O debate histórico entre <strong>inspiração romântica</strong> e o <strong>labor artesanal</strong>. Poe (<em>A Filosofia da Composição</em>, 1846) defendeu o cálculo racional; Wordsworth e Coleridge, a "emoção recordada em tranquilidade".</p><ul style="margin-top:10px"><li>Outlining vs. Discovery Writing (pantsing)</li><li>Psicologia do bloqueio criativo</li><li>A oficina de escrita criativa no Brasil</li><li>A poética do pós-modernismo</li><li>IA generativa e autoria: questões éticas</li></ul></div>
+      <div class="ic"><h3>Elementos da Narrativa</h3><p><strong>Personagem (Forster):</strong> round vs. flat. <strong>Foco narrativo (Genette):</strong> narrador ≠ focalizador. <strong>Tempo narrativo:</strong> ordem (analepse/prolepse), duração (cena, sumário, elipse) e frequência.</p><ul style="margin-top:10px"><li>O narrador não-confiável (Booth)</li><li>Worldbuilding e verossimilhança interna</li><li>Subtexto e mecânica do diálogo</li><li>Info-dumping e exposição narrativa</li></ul></div>
+      <div class="ic"><h3>Gêneros Literários</h3><p>Tripartição clássica <strong>lírico / épico / dramático</strong> de Aristóteles, sistematizada no Romantismo (Goethe, Schiller). A teoria moderna questiona sua universalidade.</p><ul style="margin-top:10px"><li><strong>Lírico:</strong> eu-lírico, subjetividade, musicalidade</li><li><strong>Narrativo:</strong> romance, novela, conto, crônica</li><li><strong>Dramático:</strong> teatro, ópera, performance</li><li>Hibridizações e gêneros fronteiriços</li><li>Verso: métrica e versificação livre</li></ul></div>
+      <div class="ic"><h3>Ecossistema Editorial — Séc. XXI</h3><p>A relação autor-editor-mercado foi reconfigurada pelas plataformas digitais: autopublicação, Amazon KDP, best-sellerismo e IA generativa.</p><ul style="margin-top:10px"><li>Softwares de estruturação narrativa (Scrivener)</li><li>O mercado editorial contemporâneo no Brasil</li><li>AutoPub, redes sociais e literatura: BookTok, Wattpad</li><li>IA generativa e questões de autoria/copyright</li></ul></div>
+    </div></div>
+    <div class="tp" id="tp-analise"><div class="c2">
+      <div class="ic"><h3>Da Leitura Ingênua à Técnica</h3><p>A <strong>leitura técnica</strong> difere da ingênua por sua sistematização metodológica. O crítico aprende a ver o texto como artefato com procedimentos identificáveis e analisáveis.</p><ul style="margin-top:10px"><li>Paráfrase, resumo, comentário e interpretação</li><li>A "anatomia da análise" — do particular ao geral</li><li>Abordagem dialética: texto e contexto</li></ul></div>
+      <div class="ic"><h3>Close Reading da Poesia</h3><p>Desenvolvido pela New Criticism: leitura lenta e minuciosa. Cada escolha lexical, sintática e fônica é significativa e analisável.</p><ul style="margin-top:10px"><li><strong>Morfologia:</strong> formantes, derivação, composição</li><li><strong>Sintaxe:</strong> paralelismos, inversões, hipérbatos</li><li><strong>Semântica:</strong> conotação, polissemia, ironia</li><li><strong>Musicalidade:</strong> metro, ritmo, rima, aliteração</li><li><strong>Imagem:</strong> metáfora, símbolo, alegoria, oxímoro</li><li>Empson — sete tipos de ambiguidade</li></ul></div>
+      <div class="ic"><h3>Narratologia (Genette)</h3><p><em>Figures III</em> (1972): vocabulário preciso para análise da ficção em prosa moderna.</p><ul style="margin-top:10px"><li><strong>História:</strong> o que é narrado — os eventos</li><li><strong>Discurso:</strong> como os eventos são organizados</li><li><strong>Narração:</strong> o ato narrativo em si</li><li>Tempo: ordem, duração e frequência</li><li>Modo: distância e perspectiva (focalização)</li><li>Voz: quem narra, quando e de que posição</li><li>Metalepse e transgression narrative</li></ul></div>
+      <div class="ic"><h3>Resenha &amp; Ensaio Crítico</h3><p>Gêneros acadêmicos com finalidades específicas no circuito literário universitário.</p><ul style="margin-top:10px"><li><strong>Resenha:</strong> descrição + análise + avaliação</li><li><strong>Ensaio:</strong> argumento interpretativo com referencial teórico</li><li>Retórica do argumento acadêmico em Letras</li><li>Referenciação ABNT NBR 6023 e 10520</li><li>Publicação em periódicos Qualis CAPES</li></ul></div>
+    </div></div>
+    <div class="tp" id="tp-brasil"><div class="c2">
+      <div class="ic"><h3>Precursores (Séc. XIX)</h3><ul><li><strong>Machado de Assis:</strong> "Instinto de Nacionalidade" (1873) — primeira crítica literária brasileira consciente e sistemática</li><li><strong>Sílvio Romero:</strong> vertente sociológica-determinista; <em>História da Literatura Brasileira</em> (1888)</li><li><strong>Araripe Júnior:</strong> conceito de "obnubilação" — o meio tropical como força formadora</li><li><strong>José Veríssimo:</strong> juízo estético rigoroso e histórico-literário</li><li><strong>Alceu Amoroso Lima (Tristão de Ataíde):</strong> crítica de rodapé, humanismo</li><li><strong>Mário de Andrade:</strong> reflexão modernista e identidade estética nacional</li></ul></div>
+      <div class="ic"><h3>Institucionalização Acadêmica</h3><ul><li><strong>Afrânio Coutinho:</strong> introduz a New Criticism nas universidades brasileiras</li><li><strong>Antonio Candido:</strong> <em>Formação da Literatura Brasileira</em> (1959) — "sistema literário" (autor-obra-público)</li><li><strong>Roberto Schwarz:</strong> "ideias fora do lugar"; dialética entre forma e processo social em Machado</li><li><strong>Alfredo Bosi:</strong> resistência ética; <em>História Concisa da Literatura Brasileira</em> (1970)</li></ul></div>
+      <div class="ic"><h3>Vanguardas e Estruturalismo</h3><ul><li><strong>Haroldo de Campos:</strong> Paideuma, transcriação, reavaliação do cânone</li><li><strong>Augusto de Campos &amp; Décio Pignatari:</strong> Concretismo, crítica-invenção, poesia visual</li><li><strong>Luiz Costa Lima:</strong> controle do imaginário, mímesis e fronteiras do literário</li><li><strong>Leyla Perrone-Moisés:</strong> introdução da crítica barthesiana no Brasil</li></ul></div>
+      <div class="ic"><h3>Crítica Contemporânea (Séc. XXI)</h3><ul><li><strong>Silviano Santiago:</strong> "entre-lugar" do discurso latino-americano, hibridismo</li><li><strong>Flora Süssekind:</strong> crítica das formas culturais, desestabilização da narrativa nacional</li><li><strong>Heloísa Buarque de Hollanda:</strong> crítica feminista, revisão do cânone patriarcal</li><li><strong>Eduardo de Assis Duarte:</strong> literatura afro-brasileira</li><li><strong>Leda Maria Martins:</strong> vozes afrodiaspóricas e indígenas</li></ul></div>
+    </div></div>
+    <div class="tp" id="tp-pesquisa"><div class="c2">
+      <div class="ic"><h3>Metodologia em Letras</h3><p>A pesquisa em estudos literários exige rigor específico: delimitar corpus, formular hipóteses interpretativas e construir referencial teórico coerente sem perder de vista a singularidade dos textos.</p><ul style="margin-top:10px"><li>Formulação do problema e hipótese interpretativa</li><li>Delimitação do corpus textual</li><li>Revisão bibliográfica e estado da arte</li><li>Ética em pesquisa nas humanidades</li><li>Normas ABNT para dissertações e teses</li><li>Publicação em periódicos Qualis CAPES</li></ul></div>
+      <div class="ic"><h3>Linhas de Pesquisa em Letras</h3><ul><li><strong>Teoria da Literatura:</strong> investigação das fronteiras da literariedade</li><li><strong>Literatura Comparada:</strong> tradução, intermidialidade, literatura e cinema</li><li><strong>Literatura Vernácula:</strong> formação literária nacional, revisão do cânone</li><li><strong>Crítica Textual e Filologia:</strong> edição de manuscritos, stemma codicum</li><li><strong>Humanidades Digitais:</strong> distant reading, estilometria, análise computacional</li><li><strong>Estudos Culturais:</strong> literatura, história e memória</li></ul></div>
+    </div></div>
+    <div class="tp" id="tp-ensino"><div class="c2">
+      <div class="ic"><h3>Literatura na Sala de Aula</h3><p>O ensino de literatura enfrenta o paradoxo da <strong>transposição didática</strong>: transformar saber acadêmico complexo em experiência viva de leitura para estudantes com horizontes distintos.</p><ul style="margin-top:10px"><li>Formação do leitor no ensino básico e médio</li><li>Distanciamento histórico e estratégias de mediação</li><li>Avaliação em literatura: além do questionário fechado</li><li>(Multi)letramentos e literatura</li><li>BNCC e o ensino de Literatura no Brasil</li></ul></div>
+      <div class="ic"><h3>Inovações Pedagógicas</h3><ul><li>Projetos de extensão e políticas públicas de leitura</li><li>A responsabilidade da universidade na formação de leitores</li><li>Transmídia e gamificação literária</li><li>Clubes de leitura virtuais como ferramentas de engajamento</li><li>Literatura e interdisciplinaridade (História, Sociologia, Artes)</li><li>Novas mídias: podcasts, videoaulas, plataformas AVA</li><li>IA e ensino de literatura: potencialidades e riscos</li></ul></div>
+    </div></div>
+    <div class="tp" id="tp-estilistica"><div class="c2">
+      <div class="ic"><h3>Estilística: "Quadrilha" de Drummond</h3><p>O poema de Carlos Drummond de Andrade demonstra que a <strong>sintaxe é o fundamento da arte poética</strong>. Machado de Assis ensinava que as palavras "casam-se"; Adélia Prado chama a sintaxe de "esplêndido caos". A estrutura das orações não é neutra — ela é um <em>ícone</em> das relações humanas descritas.</p><ul style="margin-top:10px"><li><strong>1º Bloco (Subordinação):</strong> cadeia em cascata via "que" → ícone da dependência afetiva e hierarquização do amor</li><li><strong>2º Bloco (Coordenação):</strong> orações independentes → isolamento, vidas "desapartadas" e desencontro</li><li><strong>Impasse semântico de Lili:</strong> "não amava ninguém" — sintaxe satisfeita, semântica frustrada</li><li><strong>O caso de J. Pinto Fernandes:</strong> "objeto estranho" que fecha o círculo sintático por posição social, não por amor</li></ul></div>
+      <div class="ic"><h3>Transitividade Verbal e Sentido</h3>
+      <p>A mudança de transitividade entre os blocos é o <em>termômetro vital</em> das relações humanas (Halliday):</p>
+      <ul style="margin-top:10px"><li><strong>Verbo "amar" (transitivo direto):</strong> seres que atuam uns sobre os outros, desejo que busca complemento</li><li><strong>Verbos intransitivos (2º bloco):</strong> "morreu", "ficou para tia", "suicidou-se" — ações que se encerram no próprio sujeito, ícones do isolamento</li><li><strong>Lili (exceção):</strong> única a quem o poeta concede transitividade no 2º bloco — "casar" recupera o "complemento perdido"</li><li><strong>Vetor Amor:</strong> força centrífuga que sai pela tangente ao encontrar o vácuo de Lili</li></ul></div>
+      <div class="ic"><h3>Conceitos para o Leitor Profissional</h3><ul><li><strong>Fortuna Crítica:</strong> levantamento exaustivo de tudo publicado sobre o autor e a obra — passo metodológico inicial</li><li><strong>Arcabouço Teórico:</strong> escolha das correntes críticas que guiarão a análise (Formalismo, Estruturalismo, Psicanálise etc.)</li><li><strong>Leitor Comum:</strong> fruição hedonista e descompromissada do texto</li><li><strong>Leitor Profissional:</strong> leitura analítica com ferramentas teóricas — produção científica, não apenas fruição</li><li><strong>Correlato Objetivo:</strong> a obra como estrutura estética fechada em suas próprias leis (Eliot / Wellek &amp; Warren)</li><li><strong>Ficcionalidade:</strong> universo imaginário regido pela verossimilhança e pelo pacto ficcional</li></ul></div>
+      <div class="ic"><h3>Referências Estilísticas</h3><ul><li><em>Análise Estilística do Poema Quadrilha</em> — Suely Viegas Mattesco</li><li>CARONE, F. — sobre as orações subordinadas adjetivas restritivas</li><li>GARCIA, O.M. — travamento sintático frouxo nas coordenadas</li><li>HALLIDAY, M.A.K. — Linguística Sistêmico-Funcional e transitividade</li><li>JAKOBSON, R. — função poética e literariedade</li><li>DRUMMOND, C. A. — "Quadrilha" in <em>Alguma Poesia</em> (1930)</li><li>MATTESCO, S.V. — análise sintático-semântica de "Quadrilha"</li></ul></div>
+    </div></div>
+  </section></div>
+</div>
+<!-- GLOSSÁRIO -->
+<div class="page" id="page-glossario">
+  <div class="ph"><span class="eyebrow">Vocabulário Crítico Essencial</span><h2>Glossário da Teoria Literária</h2><p>40+ conceitos fundamentais. Pesquise em tempo real ou clique para expandir cada verbete.</p></div>
+  <div class="wrap"><section class="section">
+    <input class="gs" type="search" id="gs-input" placeholder="Buscar conceito (ex: mímesis, dialogismo, desconstrução)..." oninput="filterGloss(this.value)" aria-label="Buscar no glossário">
+    <div class="gg" id="gg" aria-live="polite"></div>
+  </section></div>
+</div>
+<!-- QUIZ -->
+<div class="page" id="page-quiz">
+  <div class="ph"><span class="eyebrow">Avaliação de Conhecimentos</span><h2>Quiz Interativo — Teoria da Literatura</h2><p>15 questões nível ENADE e concursos em Letras. Selecione sua resposta para ver o gabarito comentado.</p></div>
+  <div class="wrap"><section class="section">
+    <div class="qw"><div class="qb" id="qb" aria-live="polite" aria-atomic="true"></div></div>
+  </section></div>
+</div>
+<!-- SOBRE -->
+<div class="page" id="page-sobre">
+  <div class="wrap" style="padding-top:20px"><section class="section">
+    <div class="ag">
+      <div>
+        <div class="eyebrow">Sobre a Plataforma</div>
+        <h2 style="text-align:left;margin-bottom:14px">Uma Plataforma de <span>Excelência Acadêmica</span></h2>
+        <p style="color:var(--mu);font-size:.86rem;line-height:1.78;margin-bottom:12px">Esta plataforma foi concebida como Ambiente Virtual de Aprendizagem (AVA) para estudantes de graduação e pós-graduação em Letras, Teoria Literária e Literatura Comparada.</p>
+        <p style="color:var(--mu);font-size:.86rem;line-height:1.78;margin-bottom:12px">O conteúdo segue a ementa de <strong style="color:var(--tx)">Introdução aos Estudos Literários</strong> do Prof. Marcos de Andrade Filho — 7 partes e 42 capítulos, da Propedêutica às Práticas Pedagógicas — enriquecida com análise estilística, periodologia literária brasileira e estudo de caso de "Quadrilha" (Drummond).</p>
+        <p style="color:var(--mu);font-size:.86rem;line-height:1.78">Toda informação tem base em fontes primárias e secundárias academicamente reconhecidas.</p>
+        <ul class="fl">
+          <li class="fi"><div class="fic">📚</div><div class="fit"><h4>Rigor Acadêmico</h4><p>Conteúdo alinhado a programas de graduação e pós-graduação em Letras no Brasil</p></div></li>
+          <li class="fi"><div class="fic">🕰</div><div class="fit"><h4>2.500 Anos de Teoria</h4><p>De Aristóteles à Ecocrítica e Humanidades Digitais contemporâneas</p></div></li>
+          <li class="fi"><div class="fic">🎓</div><div class="fit"><h4>Preparação para Concursos</h4><p>Questões no padrão ENADE, Fuvest, UNICAMP e concursos de Letras</p></div></li>
+          <li class="fi"><div class="fic">🔍</div><div class="fit"><h4>Glossário Pesquisável</h4><p>30+ conceitos críticos com definição precisa e uso acadêmico</p></div></li>
+          <li class="fi"><div class="fic">🇧🇷</div><div class="fit"><h4>Crítica Brasileira</h4><p>Módulo dedicado às escolas e críticos literários brasileiros do séc. XIX ao XXI</p></div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ic" style="margin-bottom:14px">
+          <h3>Estrutura da Ementa</h3>
+          <ul><li><strong>Parte I</strong> — Propedêutica dos Estudos Literários (Caps. 1–4)</li><li><strong>Partes I–VI</strong> — Correntes Críticas · 30 correntes (inclui periodologia luso-brasileira)</li><li><strong>Parte III</strong> — A Criação Literária (Caps. 29–31)</li><li><strong>Parte IV</strong> — A Análise Literária (Caps. 32–33)</li><li><strong>Parte V</strong> — Escolas Críticas no Brasil (Caps. 34–38)</li><li><strong>Parte VI</strong> — Pesquisa em Letras (Caps. 39–40)</li><li><strong>Parte VII</strong> — Ensino e Práticas Pedagógicas (Caps. 41–42)</li></ul>
+        </div>
+        <div class="ic">
+          <h3>Referências Bibliográficas Essenciais</h3>
+          <ul class="rl">
+            <li>ARISTÓTELES. <em>Poética</em>. Trad. Paulo Pinheiro. São Paulo: Ed. 34, 2015.</li>
+            <li>BAKHTIN, M. <em>Problemas da Poética de Dostoiévski</em>. Rio de Janeiro: Forense, 2008.</li>
+            <li>BARTHES, R. <em>O Rumor da Língua</em>. São Paulo: Martins Fontes, 2004.</li>
+            <li>CANDIDO, A. <em>Formação da Literatura Brasileira</em>. Rio de Janeiro: Ouro sobre Azul, 2007.</li>
+            <li>COMPAGNON, A. <em>O Demônio da Teoria</em>. Belo Horizonte: UFMG, 2010.</li>
+            <li>GENETTE, G. <em>Figuras III</em>. Campinas: Pontes, 2017.</li>
+            <li>SAID, E. <em>Orientalismo</em>. São Paulo: Companhia de Bolso, 2007.</li>
+            <li>WELLEK, R.; WARREN, A. <em>Teoria da Literatura</em>. Lisboa: Europa-América, 1962.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section></div>
+</div>
+</main>
+<!-- MODAL -->
+<div class="ov" id="ov" onclick="closeOv(event)">
+  <div class="modal" id="modal-box">
+    <div class="mh">
+      <button class="mc-btn" onclick="closeModal()" aria-label="Fechar">✕</button>
+      <div class="m-era" id="m-era"></div>
+      <div class="m-title" id="m-title"></div>
+      <div class="m-per" id="m-per"></div>
+    </div>
+    <div class="mb" id="m-body"></div>
+  </div>
+</div>
+<footer>
+  <p>Plataforma <strong>Teoria da Literatura</strong> · Baseada na ementa do Prof. <strong>Marcos de Andrade Filho</strong><br>
+  Material educacional sem fins lucrativos · Para uso em contexto acadêmico de graduação e pós-graduação</p>
+</footer>
+
+<script>
+"use strict";
+// ── DATA: CORRENTES ─────────────────────────────────────────────────────────
+const C=[
+{n:"01",name:"Poética Clássica (Grécia e Roma)",era:"Antiguidade Clássica",per:"Séc. V a.C. – Séc. I d.C.",foco:"Mímesis, retórica e a natureza imitativa da arte",th:["Platão","Aristóteles","Horácio","Longino"],
+body:`<div class="ms"><div class="ms-h">Contexto e Debate Central</div>
+<p class="mp">A poética da Antiguidade Clássica estabeleceu os fundamentos de toda a teoria literária ocidental. O debate gira em torno da <strong style="color:var(--go)">mímesis</strong> (imitação) e seus efeitos morais e emocionais sobre o público.</p>
+<p class="mp"><strong style="color:var(--go)">Platão</strong> (<em>A República</em>, Livros III e X): a poesia é "cópia da cópia" das Ideias eternas, perigosa para a razão e corruptora do Estado.</p>
+<p class="mp"><strong style="color:var(--go)">Aristóteles</strong> (<em>Poética</em>): salva a literatura ao redefinir a mímesis como forma de <em>aprendizado</em>. A catarse é psicologicamente benéfica.</p></div>
+<div class="ms"><div class="ms-h">Conceitos Fundamentais</div>
+<span class="pill"><strong>Mímesis</strong> — imitação da realidade ou da ação humana</span>
+<span class="pill"><strong>Catarse</strong> — purgação das emoções de piedade e terror</span>
+<span class="pill"><strong>Verossimilhança</strong> — o que poderia acontecer (vs. o factual)</span>
+<span class="pill"><strong>Dulce et Utile</strong> — instruir e deleitar (Horácio)</span>
+<span class="pill"><strong>Sublime</strong> — elevação e intensidade da linguagem (Longino)</span>
+<span class="pill"><strong>Hamartia</strong> — a falha trágica do herói (Aristóteles)</span></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Platão</span><span class="badge">Aristóteles</span><span class="badge">Horácio</span><span class="badge">Longino (atrib.)</span></div></div>
+<div class="ms"><div class="ms-h">Obras Essenciais</div>
+<p class="mp">Platão, <em>A República</em> · Aristóteles, <em>Poética</em> · Horácio, <em>Ars Poetica</em> · Longino (atrib.), <em>Do Sublime</em></p></div>`},
+
+{n:"02",name:"Hermenêutica Patrística e Escolástica",era:"Idade Média",per:"Séc. V – Séc. XV",foco:"A obra como portadora de verdades divinas ocultas em alegorias",th:["Santo Agostinho","São Tomás de Aquino","Dante Alighieri"],
+body:`<div class="ms"><div class="ms-h">Contexto</div>
+<p class="mp">Na Idade Média, a leitura era governada pela <strong style="color:var(--go)">hermenêutica teológica</strong>. A literatura é veículo de verdades sagradas veladas em alegorias, exigindo interpretação especializada do clérigo letrado.</p></div>
+<div class="ms"><div class="ms-h">Os Quatro Sentidos (Dante, <em>O Banquete</em>)</div>
+<span class="pill"><strong>Sentido Literal</strong> — o que o texto diz explicitamente</span>
+<span class="pill"><strong>Sentido Alegórico</strong> — o que significa para a fé cristã</span>
+<span class="pill"><strong>Sentido Moral / Tropológico</strong> — como devemos agir</span>
+<span class="pill"><strong>Sentido Anagógico</strong> — o significado espiritual/escatológico</span></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Santo Agostinho</span><span class="badge">São Tomás de Aquino</span><span class="badge">Dante Alighieri</span></div></div>
+<div class="ms"><div class="ms-h">Legado</div>
+<p class="mp">A alegorese medieval antecipa a ideia moderna de que textos possuem múltiplas camadas de sentido. A <strong style="color:var(--go)">plurissignificação</strong> que associamos ao pós-estruturalismo tem raízes históricas aqui.</p></div>`},
+
+{n:"03",name:"Humanismo e Renascimento",era:"Renascimento",per:"Séc. XV – Séc. XVI",foco:"Resgate das regras clássicas e defesa da dignidade da poesia",th:["Castelvetro","Philip Sidney","Joachim du Bellay"],
+body:`<div class="ms"><div class="ms-h">Contexto</div>
+<p class="mp">A redescoberta da <em>Poética</em> de Aristóteles gerou obsessão neoclássica por regras. O Humanismo colocou o ser humano — e a literatura — no centro do universo intelectual, em oposição ao teocentrismo medieval.</p></div>
+<div class="ms"><div class="ms-h">Conceitos</div>
+<span class="pill"><strong>Regra das Três Unidades</strong> — tempo, espaço e ação (Castelvetro)</span>
+<span class="pill"><strong>Imitatio</strong> — emulação criativa dos modelos clássicos</span>
+<span class="pill"><strong>Defesa da Poesia</strong> — Sidney: o poeta cria "mundo dourado" superior à natureza</span>
+<span class="pill"><strong>Decorum</strong> — adequação de estilo, tema e gênero</span></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Lodovico Castelvetro</span><span class="badge">Philip Sidney</span><span class="badge">Joachim du Bellay</span><span class="badge">Julius Caesar Scaliger</span></div></div>`},
+
+{n:"04",name:"Neoclassicismo e Iluminismo",era:"Iluminismo",per:"Séc. XVII – Séc. XVIII",foco:"Racionalismo estético, decoro formal e autonomia da arte",th:["Nicolas Boileau","Alexander Pope","Immanuel Kant"],
+body:`<div class="ms"><div class="ms-h">Os Legisladores do Gosto</div>
+<p class="mp">Boileau (<em>Art Poétique</em>, 1674) e Pope (<em>An Essay on Criticism</em>, 1711) ditam que a literatura deve seguir a Razão, imitar os Antigos com discernimento e polir a linguagem.</p></div>
+<div class="ms"><div class="ms-h">A Virada Kantiana</div>
+<p class="mp"><strong style="color:var(--go)">Immanuel Kant</strong> (<em>Crítica da Faculdade do Juízo</em>, 1790) introduz o <em>desinteresse estético</em> — o julgamento do belo não serve a fins práticos. Isso pavimenta o caminho para a autonomia da arte.</p></div>
+<div class="ms"><div class="ms-h">Conceitos</div>
+<span class="pill"><strong>Desinteresse estético</strong> — apreciação sem finalidade prática (Kant)</span>
+<span class="pill"><strong>Sublime kantiano</strong> — experiência do que supera a compreensão</span>
+<span class="pill"><strong>Decorum</strong> — propriedade e adequação em cada gênero</span></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Nicolas Boileau</span><span class="badge">Alexander Pope</span><span class="badge">John Dryden</span><span class="badge">Immanuel Kant</span><span class="badge">Gotthold Lessing</span></div></div>`},
+
+{n:"05",name:"Romantismo e Crítica Biográfica",era:"Romantismo",per:"Fim Séc. XVIII – Séc. XIX",foco:"O Autor como gênio criador e a Teoria Expressiva da literatura",th:["Wordsworth","Coleridge","Sainte-Beuve","Hegel","Schlegel"],
+body:`<div class="ms"><div class="ms-h">A Revolução Expressiva</div>
+<p class="mp">O Romantismo desloca o foco das regras formais para a <strong style="color:var(--go)">mente do poeta</strong>. A poesia é o "transbordamento espontâneo de sentimentos poderosos, reconsiderado na tranquilidade" (Wordsworth, <em>Prefácio às Baladas Líricas</em>, 1800).</p></div>
+<div class="ms"><div class="ms-h">O Método Biográfico (Sainte-Beuve)</div>
+<p class="mp">Para entender uma obra, é preciso conhecer a vida, a psicologia e os afetos de seu autor. A obra é expressão direta da pessoa — método que a New Criticism do séc. XX combaterá frontalmente.</p></div>
+<div class="ms"><div class="ms-h">Conceitos</div>
+<span class="pill"><strong>Gênio criador</strong> — o artista como ser excepcional e original</span>
+<span class="pill"><strong>Teoria expressiva</strong> — a obra manifesta o interior do autor</span>
+<span class="pill"><strong>Imaginação</strong> — Coleridge: faculdade criadora primária (vs. fantasia)</span>
+<span class="pill"><strong>Ironia romântica</strong> — Schlegel: consciência da própria artificialidade</span></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">William Wordsworth</span><span class="badge">S.T. Coleridge</span><span class="badge">Sainte-Beuve</span><span class="badge">Hegel</span><span class="badge">Friedrich Schlegel</span></div></div>`},
+
+{n:"06",name:"Positivismo, Determinismo e Sociologia Literária",era:"Positivismo",per:"Séc. XIX",foco:"A literatura como documento empírico, produto do meio e do momento",th:["Hippolyte Taine","Ferdinand Brunetière","Sílvio Romero"],
+body:`<div class="ms"><div class="ms-h">A Tríade de Taine</div>
+<p class="mp"><strong style="color:var(--go)">Hippolyte Taine</strong> aplica o rigor científico-positivista à literatura. Toda obra é resultado de três forças deterministas:</p>
+<span class="pill"><strong>Raça</strong> — herança biológica e psicológica do povo</span>
+<span class="pill"><strong>Meio</strong> — o ambiente geográfico, climático e social</span>
+<span class="pill"><strong>Momento</strong> — a conjuntura histórica da época</span></div>
+<div class="ms"><div class="ms-h">No Brasil — Sílvio Romero</div>
+<p class="mp"><strong style="color:var(--go)">Sílvio Romero</strong> (<em>História da Literatura Brasileira</em>, 1888) aplica Taine ao contexto brasileiro, articulando raça, meio e momento para explicar a formação cultural nacional.</p></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Hippolyte Taine</span><span class="badge">Ferdinand Brunetière</span><span class="badge">Émile Zola</span><span class="badge">Sílvio Romero</span></div></div>`},
+
+{n:"07",name:"Estilística e Idealismo Linguístico",era:"Modernismo",per:"Início Séc. XX",foco:"A linguagem como desvio individual e intuição espiritual",th:["Karl Vossler","Leo Spitzer","Erich Auerbach"],
+body:`<div class="ms"><div class="ms-h">O Desvio da Norma</div>
+<p class="mp">A Estilística busca o <strong style="color:var(--go)">"desvio"</strong> linguístico único que revela o núcleo espiritual do autor. Cada grande escritor possui um <em>Kunstwollen</em> (vontade artística) singular que se manifesta nas escolhas estilísticas inconfundíveis.</p></div>
+<div class="ms"><div class="ms-h">Erich Auerbach — <em>Mimesis</em> (1946)</div>
+<p class="mp">Análise estilística de excertos de Homero a Virginia Woolf, demonstrando que cada época histórica representa a realidade de modo estruturalmente distinto — escrito no exílio em Istambul.</p></div>
+<div class="ms"><div class="ms-h">Conceitos</div>
+<span class="pill"><strong>Desvio estilístico</strong> — traço linguístico irredutível do autor</span>
+<span class="pill"><strong>Mímesis histórica</strong> — cada época representa o real de modo distinto</span>
+<span class="pill"><strong>Idealismo linguístico</strong> — Vossler: a língua como expressão espiritual</span></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Karl Vossler</span><span class="badge">Leo Spitzer</span><span class="badge">Erich Auerbach</span><span class="badge">Benedetto Croce</span></div></div>`},
+
+{n:"08",name:"Formalismo Russo",era:"Vanguarda Histórica",per:"Anos 1910 – 1920",foco:"O texto como máquina verbal; o nascimento da Teoria Literária autônoma",th:["Viktor Chklovski","Boris Eikhenbaum","Roman Jakobson","Boris Tomachévski"],
+body:`<div class="ms"><div class="ms-h">A Grande Ruptura Fundadora</div>
+<p class="mp">O Formalismo Russo representa a certidão de nascimento da Teoria da Literatura como disciplina autônoma. Os formalistas rejeitam completamente biografia, sociologia e psicologia como instrumentos críticos. O único objeto legítimo de estudo é o texto em sua <strong style="color:var(--go)">estrutura verbal</strong>.</p></div>
+<div class="ms"><div class="ms-h">Conceitos Fundadores</div>
+<span class="pill"><strong>Literariedade</strong> — o que faz de um texto literatura (Jakobson)</span>
+<span class="pill"><strong>Ostranenie</strong> — estranhamento: desfamiliarização da percepção (Chklovski)</span>
+<span class="pill"><strong>Fábula vs. Sjužet</strong> — a história vs. como é narrada/organizada</span>
+<span class="pill"><strong>Função poética</strong> — linguagem voltada para si mesma (Jakobson)</span>
+<span class="pill"><strong>Dominante</strong> — elemento que hierarquiza os demais num texto</span></div>
+<div class="ms"><div class="ms-h">Chklovski (1917)</div>
+<p class="mp">"A arte existe para que se possa recuperar a sensação da vida; existe para que se possa sentir as coisas, para fazer a pedra ser <em>pedra</em>." O estranhamento é a <em>essência</em> do procedimento artístico.</p></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Viktor Chklovski</span><span class="badge">Boris Eikhenbaum</span><span class="badge">Roman Jakobson</span><span class="badge">Boris Tomachévski</span><span class="badge">Yuri Tynianov</span></div></div>`},
+
+{n:"09",name:"Círculo de Bakhtin",era:"Dialogismo",per:"Anos 1920 – 1930",foco:"A linguagem como arena de vozes sociais, históricas e ideológicas",th:["Mikhail Bakhtin","Valentin Volóchinov","Pavel Medviédev"],
+body:`<div class="ms"><div class="ms-h">A Linguagem Como Luta</div>
+<p class="mp">Bakhtin e seus colaboradores desenvolveram uma teoria da linguagem radicalmente social: toda palavra é bivocal, carregando as vozes de quem a usou antes. A linguagem é sempre uma <strong style="color:var(--go)">arena de forças sociais</strong> em conflito.</p></div>
+<div class="ms"><div class="ms-h">Conceitos Fundamentais</div>
+<span class="pill"><strong>Dialogismo</strong> — toda enunciação é resposta e antecipação</span>
+<span class="pill"><strong>Polifonia</strong> — vozes independentes e equipolentes (Dostoiévski)</span>
+<span class="pill"><strong>Heteroglossia</strong> — diversidade de línguas, registros e vozes sociais</span>
+<span class="pill"><strong>Carnavalização</strong> — subversão das hierarquias pelo riso e pelo baixo corporal</span>
+<span class="pill"><strong>Cronotopo</strong> — fusão espaço-temporal de cada gênero literário</span>
+<span class="pill"><strong>Signo ideológico</strong> — Volóchinov: o signo é campo de batalha de classes</span></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Mikhail Bakhtin</span><span class="badge">Valentin Volóchinov</span><span class="badge">Pavel Medviédev</span></div></div>`},
+
+{n:"10",name:"New Criticism e Escola de Chicago",era:"Nova Crítica",per:"Anos 1930 – 1950",foco:"A autonomia absoluta do texto e o Close Reading como método",th:["I.A. Richards","William Empson","Cleanth Brooks","T.S. Eliot"],
+body:`<div class="ms"><div class="ms-h">O Poema como Objeto Autônomo</div>
+<p class="mp">A New Criticism declara a autonomia absoluta do texto: ele não deve ser lido à luz da biografia, da história ou do efeito emocional no leitor. O poema é uma "urna bem lavrada" — objeto esteticamente fechado em si mesmo.</p></div>
+<div class="ms"><div class="ms-h">As Falácias (Wimsatt &amp; Beardsley)</div>
+<span class="pill"><strong>Falácia Intencional</strong> — o erro de julgar a obra pela intenção do autor (1946)</span>
+<span class="pill"><strong>Falácia Afetiva</strong> — o erro de julgar a obra pela emoção no leitor (1949)</span></div>
+<div class="ms"><div class="ms-h">T.S. Eliot — "Tradição e Talento Individual" (1919)</div>
+<p class="mp">O poeta não expressa personalidade — foge dela. A tradição literária não é passado morto, mas presente vivo que o artista reativa e transforma.</p></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">I.A. Richards</span><span class="badge">William Empson</span><span class="badge">Cleanth Brooks</span><span class="badge">T.S. Eliot</span><span class="badge">John Crowe Ransom</span></div></div>`},
+
+{n:"11",name:"Crítica Psicanalítica e Mitocrítica",era:"Psicanálise e Mito",per:"Anos 1930 – 1950",foco:"O inconsciente literário individual e os padrões arquetípicos coletivos",th:["Freud","Lacan","C.G. Jung","Northrop Frye","Harold Bloom"],
+body:`<div class="ms"><div class="ms-h">Psicanálise e Literatura</div>
+<p class="mp">A obra literária é lida como <strong style="color:var(--go)">sintoma</strong>: ela externaliza desejos recalcados, fantasias e conflitos inconscientes do autor, dos personagens ou do leitor.</p>
+<span class="pill"><strong>Freud</strong> — obra como sublimação e expressão do complexo de Édipo</span>
+<span class="pill"><strong>Lacan</strong> — "o inconsciente é estruturado como uma linguagem"</span>
+<span class="pill"><strong>Harold Bloom</strong> — "angústia da influência": todo poeta luta com seu precursor</span></div>
+<div class="ms"><div class="ms-h">Mitocrítica (Jung e Northrop Frye)</div>
+<span class="pill"><strong>Arquétipos</strong> — padrões universais do inconsciente coletivo (Jung)</span>
+<span class="pill"><strong>Monomito / Jornada do Herói</strong> — Joseph Campbell</span>
+<span class="pill"><strong>Anatomia da Crítica</strong> — Frye: os quatro mitos sazonais na literatura</span></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Sigmund Freud</span><span class="badge">Jacques Lacan</span><span class="badge">C.G. Jung</span><span class="badge">Northrop Frye</span><span class="badge">Harold Bloom</span></div></div>`},
+
+{n:"12",name:"Crítica Marxista e Escola de Frankfurt",era:"Marxismo e Frankfurt",per:"Anos 1930 – 1960",foco:"A literatura como campo de forças econômicas, ideológicas e culturais",th:["Lukács","Walter Benjamin","Theodor Adorno","Lucien Goldmann","Terry Eagleton"],
+body:`<div class="ms"><div class="ms-h">A Base e a Superestrutura</div>
+<p class="mp">A crítica marxista lê a literatura como parte da superestrutura ideológica. A forma literária não é neutra — carrega as contradições da sociedade que a produziu.</p></div>
+<div class="ms"><div class="ms-h">Conceitos</div>
+<span class="pill"><strong>Ideologia</strong> — representação distorcida das relações de produção</span>
+<span class="pill"><strong>Realismo</strong> — Lukács: única forma capaz de totalizar a experiência social</span>
+<span class="pill"><strong>Indústria Cultural</strong> — Adorno/Horkheimer: arte como mercadoria padronizada</span>
+<span class="pill"><strong>Aura</strong> — Benjamin: unicidade destruída pela reprodução técnica em massa</span>
+<span class="pill"><strong>Estruturalismo Genético</strong> — Goldmann: visão de mundo de uma classe na forma literária</span></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">György Lukács</span><span class="badge">Walter Benjamin</span><span class="badge">Theodor Adorno</span><span class="badge">Max Horkheimer</span><span class="badge">Lucien Goldmann</span><span class="badge">Terry Eagleton</span></div></div>`},
+
+{n:"13",name:"Escola de Genebra (Crítica da Consciência)",era:"Fenomenologia",per:"Anos 1940 – 1960",foco:"O encontro fenomenológico entre a consciência do autor e a do leitor",th:["Georges Poulet","Jean Starobinski","Jean-Pierre Richard"],
+body:`<div class="ms"><div class="ms-h">A Leitura como Habitação</div>
+<p class="mp">A Escola de Genebra, de inspiração fenomenológica (Husserl, Merleau-Ponty), propõe que o crítico deve se <strong style="color:var(--go)">esvaziar de si mesmo</strong> para "habitar" a consciência do autor cristalizada na obra. Ler é um ato de encontro entre duas subjetividades.</p></div>
+<div class="ms"><div class="ms-h">Conceitos</div>
+<span class="pill"><strong>Consciência</strong> — a obra como registro de um modo de ser no mundo</span>
+<span class="pill"><strong>Espaço e Tempo</strong> — como cada autor estrutura sua existência fenomenológica</span>
+<span class="pill"><strong>Cogito literário</strong> — Poulet: o "eu" do texto que o leitor absorve</span></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Georges Poulet</span><span class="badge">Jean Starobinski</span><span class="badge">Jean-Pierre Richard</span><span class="badge">Marcel Raymond</span></div></div>`},
+
+{n:"14",name:"Estruturalismo e Semiótica",era:"Estruturalismo",per:"Anos 1950 – 1960",foco:"A gramática profunda universal e os sistemas subjacentes às narrativas",th:["Saussure","Roland Barthes","A.J. Greimas","Tzvetan Todorov","Gérard Genette"],
+body:`<div class="ms"><div class="ms-h">A Ciência da Literatura</div>
+<p class="mp">Inspirado pela linguística estrutural de Saussure (<em>Curso de Linguística Geral</em>, 1916), o Estruturalismo busca a "gramática" universal subjacente a todas as narrativas — um sistema de regras que funciona como a língua.</p></div>
+<div class="ms"><div class="ms-h">Conceitos</div>
+<span class="pill"><strong>Signo</strong> — significante + significado; valor por diferença (Saussure)</span>
+<span class="pill"><strong>Actantes</strong> — Greimas: sujeito, objeto, destinador, destinatário, adjuvante, oponente</span>
+<span class="pill"><strong>Narratologia</strong> — Genette: história / discurso / narração</span>
+<span class="pill"><strong>Morte do Autor</strong> — Barthes (1967): sentido migra para o texto/leitor</span>
+<span class="pill"><strong>Intertextualidade</strong> — Kristeva (a partir de Bakhtin): todo texto cita outros textos</span></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Ferdinand de Saussure</span><span class="badge">Roland Barthes</span><span class="badge">A.J. Greimas</span><span class="badge">Tzvetan Todorov</span><span class="badge">Gérard Genette</span><span class="badge">Claude Lévi-Strauss</span></div></div>`},
+
+{n:"15",name:"Pós-Estruturalismo e Desconstrução",era:"Pós-Estruturalismo",per:"Anos 1960 – 1970",foco:"A instabilidade radical do sentido e o fim das verdades absolutas",th:["Jacques Derrida","Michel Foucault","Julia Kristeva","Paul de Man"],
+body:`<div class="ms"><div class="ms-h">Desconstrução (Derrida)</div>
+<p class="mp"><strong style="color:var(--go)">Jacques Derrida</strong> demonstra que todo texto carrega as sementes de sua própria contradição. Todo sistema é atravessado por oposições instáveis que podem ser invertidas.</p>
+<span class="pill"><strong>Différance</strong> — sentido sempre diferido/adiado (Derrida)</span>
+<span class="pill"><strong>Logocentrismo</strong> — privilégio metafísico da fala sobre a escrita</span>
+<span class="pill"><strong>Suplemento</strong> — o que parece secundário é constitutivo do principal</span></div>
+<div class="ms"><div class="ms-h">Poder e Discurso (Foucault)</div>
+<span class="pill"><strong>Discurso</strong> — linguagem como ferramenta de poder-saber</span>
+<span class="pill"><strong>Função-autor</strong> — o autor como efeito do discurso, não sua origem</span>
+<span class="pill"><strong>Episteme</strong> — configuração geral do saber em cada época histórica</span></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Jacques Derrida</span><span class="badge">Michel Foucault</span><span class="badge">Julia Kristeva</span><span class="badge">Paul de Man</span><span class="badge">J. Hillis Miller</span></div></div>`},
+
+{n:"16",name:"Estética da Recepção e Reader-Response",era:"Estética da Recepção",per:"Anos 1970",foco:"O sentido não está no texto nem no autor, mas no ato da leitura",th:["Hans Robert Jauss","Wolfgang Iser","Stanley Fish","Umberto Eco"],
+body:`<div class="ms"><div class="ms-h">A Virada para o Leitor</div>
+<p class="mp">A Escola de Constança desloca a centralidade do texto para o <strong style="color:var(--go)">ato da leitura</strong>. Uma obra literária só existe na relação com o leitor que a atualiza em determinado contexto histórico.</p></div>
+<div class="ms"><div class="ms-h">Conceitos</div>
+<span class="pill"><strong>Horizonte de Expectativas</strong> — Jauss: repertório cultural do leitor historicamente situado</span>
+<span class="pill"><strong>Mudança de horizonte</strong> — a obra inovadora transgride as expectativas do leitor</span>
+<span class="pill"><strong>Lacunas textuais</strong> — Iser: espaços de indeterminação que o leitor preenche</span>
+<span class="pill"><strong>Leitor implícito</strong> — Iser: o leitor ideal inscrito na estrutura do texto</span>
+<span class="pill"><strong>Comunidades interpretativas</strong> — Fish: quem define os critérios de "boa leitura"</span>
+<span class="pill"><strong>Leitor-Modelo</strong> — Eco: cooperação textual como contrato narrativo</span></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Hans Robert Jauss</span><span class="badge">Wolfgang Iser</span><span class="badge">Stanley Fish</span><span class="badge">Umberto Eco</span><span class="badge">Norman Holland</span></div></div>`},
+
+{n:"17",name:"Crítica Feminista",era:"Feminismo",per:"Anos 1970 – 1980",foco:"Desconstrução do cânone patriarcal e recuperação da autoria feminina",th:["Elaine Showalter","Hélène Cixous","Luce Irigaray","Virginia Woolf"],
+body:`<div class="ms"><div class="ms-h">A Constatação Fundadora</div>
+<p class="mp">A tradição literária ocidental foi construída por homens, para homens. <strong style="color:var(--go)">Virginia Woolf</strong> (<em>Um Teto Todo Seu</em>, 1929): a mulher precisava de dinheiro e espaço próprio para escrever.</p></div>
+<div class="ms"><div class="ms-h">Conceitos e Abordagens</div>
+<span class="pill"><strong>Ginocrítica</strong> — Showalter: a mulher como produtora de sentido literário</span>
+<span class="pill"><strong>Écriture féminine</strong> — Cixous: escrita que foge do falogocentrismo</span>
+<span class="pill"><strong>Parler-femme</strong> — Irigaray: linguagem feminina do múltiplo e do fluido</span>
+<span class="pill"><strong>Revisão do cânone</strong> — recuperação de autoras apagadas da história literária</span>
+<span class="pill"><strong>A Louca no Sótão</strong> — Gilbert &amp; Gubar (1979)</span></div>
+<div class="ms"><div class="ms-h">Pensadoras</div>
+<div class="badges"><span class="badge">Virginia Woolf</span><span class="badge">Elaine Showalter</span><span class="badge">Hélène Cixous</span><span class="badge">Luce Irigaray</span><span class="badge">Sandra Gilbert</span><span class="badge">Susan Gubar</span></div></div>`},
+
+{n:"18",name:"Novo Historicismo e Materialismo Cultural",era:"Novo Historicismo",per:"Anos 1980",foco:"A textualidade da história e a historicidade do texto literário",th:["Stephen Greenblatt","Raymond Williams","Catherine Gallagher"],
+body:`<div class="ms"><div class="ms-h">O Apagamento da Fronteira</div>
+<p class="mp">Para o Novo Historicismo, não existe texto literário "fora" da história — e não existe documento histórico "fora" da textualidade. Leis, diários, panfletos e peças de teatro estão inseridos na mesma malha de poder e representação.</p></div>
+<div class="ms"><div class="ms-h">Conceitos</div>
+<span class="pill"><strong>Circulação de energia social</strong> — Greenblatt: como o poder circula entre textos e práticas</span>
+<span class="pill"><strong>Subversão contida</strong> — a transgressão literária frequentemente reforça a norma</span>
+<span class="pill"><strong>Materialismo Cultural</strong> — Raymond Williams: cultura como campo de luta ideológica</span></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Stephen Greenblatt</span><span class="badge">Raymond Williams</span><span class="badge">Catherine Gallagher</span><span class="badge">Louis Montrose</span></div></div>`},
+
+{n:"19",name:"Pós-Colonialismo",era:"Pós-Colonialismo",per:"Anos 1980 – 1990",foco:"A literatura sob a ótica da subalternidade, do império e do hibridismo",th:["Edward Said","Gayatri Spivak","Homi Bhabha","Frantz Fanon"],
+body:`<div class="ms"><div class="ms-h">Edward Said — A Fundação</div>
+<p class="mp"><em>Orientalismo</em> (1978): o Ocidente não descobriu o Oriente — ele o <strong style="color:var(--go)">inventou discursivamente</strong> para dominá-lo. O conjunto de textos, imagens e estereótipos que forma o "Oriente" na cultura ocidental serve ao projeto colonial.</p></div>
+<div class="ms"><div class="ms-h">Conceitos</div>
+<span class="pill"><strong>Orientalismo</strong> — discurso ocidental sobre o "Outro" para fins de dominação</span>
+<span class="pill"><strong>O subalterno pode falar?</strong> — Spivak: quem tem voz dentro do sistema colonial</span>
+<span class="pill"><strong>Hibridismo</strong> — Bhabha: identidade na zona de contato e negociação entre culturas</span>
+<span class="pill"><strong>Mímica</strong> — Bhabha: a imitação colonial que subverte o colonizador</span>
+<span class="pill"><strong>Entre-lugar</strong> — Silviano Santiago: posição da literatura latino-americana</span></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Edward Said</span><span class="badge">Gayatri Spivak</span><span class="badge">Homi Bhabha</span><span class="badge">Frantz Fanon</span><span class="badge">Chinua Achebe</span></div></div>`},
+
+{n:"20",name:"Teoria Queer",era:"Teoria Queer",per:"Anos 1990",foco:"Performatividade de gênero e desconstrução de binarismos identitários",th:["Judith Butler","Eve Kosofsky Sedgwick","Teresa de Lauretis"],
+body:`<div class="ms"><div class="ms-h">Fundamentos</div>
+<p class="mp">A Teoria Queer usa os métodos pós-estruturalistas para demonstrar que as identidades de gênero e sexualidade são <strong style="color:var(--go)">performances discursivas</strong> repetidas que podem ser subvertidas e parodiadas.</p></div>
+<div class="ms"><div class="ms-h">Conceitos</div>
+<span class="pill"><strong>Performatividade</strong> — Butler: gênero como atuação reiterada, não essência</span>
+<span class="pill"><strong>Heterossexualidade compulsória</strong> — Adrienne Rich: a heterossexualidade como regime político</span>
+<span class="pill"><strong>Epistemologia do armário</strong> — Sedgwick: a estrutura binária oculto/revelado</span>
+<span class="pill"><strong>Queer</strong> — o que resiste à normalização e à categorização fixa</span></div>
+<div class="ms"><div class="ms-h">Pensadoras e Pensadores</div>
+<div class="badges"><span class="badge">Judith Butler</span><span class="badge">Eve Kosofsky Sedgwick</span><span class="badge">Teresa de Lauretis</span><span class="badge">Leo Bersani</span><span class="badge">Adrienne Rich</span></div></div>`},
+
+{n:"21",name:"Estudos do Trauma e Teoria dos Afetos",era:"Trauma e Afeto",per:"Anos 1990 – 2000",foco:"O que escapa à linguagem: a ferida indizível e as intensidades corpóreas",th:["Cathy Caruth","Shoshana Felman","Dori Laub","Brian Massumi"],
+body:`<div class="ms"><div class="ms-h">Teoria do Trauma</div>
+<p class="mp">Como narrar o inenarrável? Os Estudos do Trauma investigam como a literatura tenta — e frequentemente falha — representar eventos-limite (Holocausto, genocídios, violência colonial, guerra) que resistem à narrativa linear.</p>
+<span class="pill"><strong>Latência</strong> — Caruth: o trauma retorna sem ser completamente assimilado</span>
+<span class="pill"><strong>Testemunho</strong> — Felman &amp; Laub: a literatura como espaço da voz sobrevivente</span></div>
+<div class="ms"><div class="ms-h">Teoria dos Afetos</div>
+<p class="mp">O "giro afetivo" volta a teoria literária para dimensões pré-linguísticas e corpóreas — o que o texto provoca no leitor antes da compreensão racional.</p>
+<span class="pill"><strong>Afeto</strong> — intensidade pré-linguística e pré-subjetiva (Massumi)</span>
+<span class="pill"><strong>Giro afetivo</strong> — virada para o corpo, a emoção e o não-representável</span></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Cathy Caruth</span><span class="badge">Shoshana Felman</span><span class="badge">Dori Laub</span><span class="badge">Brian Massumi</span></div></div>`},
+
+{n:"22",name:"Ecocrítica e Zoopoética",era:"Ecocrítica",per:"Anos 1990 – Presente",foco:"A literatura sob a sombra da crise climática e do Antropoceno",th:["Lawrence Buell","Timothy Morton","Rob Nixon","Donna Haraway"],
+body:`<div class="ms"><div class="ms-h">O Descentramento Humano</div>
+<p class="mp">A Ecocrítica questiona o <strong style="color:var(--go)">antropocentrismo</strong> de toda a tradição literária ocidental: o ambiente natural não é "pano de fundo" cenográfico — é um agente histórico com agência própria que a literatura sistematicamente silenciou.</p></div>
+<div class="ms"><div class="ms-h">Conceitos</div>
+<span class="pill"><strong>Sentido de lugar</strong> — identidade ecológica e pertencimento territorial (Buell)</span>
+<span class="pill"><strong>Dark Ecology</strong> — Morton: rejeição de uma natureza romantizada</span>
+<span class="pill"><strong>Antropoceno</strong> — a era geológica marcada irrevogavelmente pela ação humana</span>
+<span class="pill"><strong>Violência lenta</strong> — Rob Nixon: danos ambientais graduais que a narrativa dificilmente capta</span>
+<span class="pill"><strong>Zoopoética</strong> — vidas não-humanas como sujeitos literários</span></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Lawrence Buell</span><span class="badge">Timothy Morton</span><span class="badge">Rob Nixon</span><span class="badge">Donna Haraway</span><span class="badge">Anna Tsing</span></div></div>`},
+
+{n:"23",name:"Endismo e Pós-Crítica",era:"Pós-Crítica",per:"Anos 1960 – Presente",foco:"Os 'fins' da literatura, da teoria e da hermenêutica da suspeita",th:["Roland Barthes","Terry Eagleton","Rita Felski","Paul Ricœur"],
+body:`<div class="ms"><div class="ms-h">Os Grandes Endismos</div>
+<span class="pill"><strong>Morte do Autor</strong> — Barthes, 1967: o autor perde o monopólio do sentido</span>
+<span class="pill"><strong>Literatura da Exaustão</strong> — John Barth, 1967: as formas narrativas esgotaram-se</span>
+<span class="pill"><strong>Depois da Teoria</strong> — Terry Eagleton, 2003: a "Alta Teoria" perdeu relevância ética</span></div>
+<div class="ms"><div class="ms-h">A Hermenêutica da Suspeita (Ricœur)</div>
+<p class="mp">Paul Ricœur identificou em Marx, Freud e Nietzsche os "mestres da suspeita": críticos que revelam o que o texto <em>oculta</em> — ideologia, inconsciente, vontade de poder. A crítica literária moderna herdou esse modo paranoico como método-padrão.</p></div>
+<div class="ms"><div class="ms-h">A Pós-Crítica (Rita Felski)</div>
+<p class="mp"><em>The Limits of Critique</em> (2015): a hermenêutica da suspeita virou rotina previsível e estéril. A Pós-Crítica propõe ler a literatura pelo <strong style="color:var(--go)">encantamento</strong>, pela reparação e pela construção de vínculos afetivos.</p></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Rita Felski</span><span class="badge">Paul Ricœur</span><span class="badge">Terry Eagleton</span><span class="badge">John Barth</span><span class="badge">Roland Barthes</span></div></div>`},
+
+{n:"24",name:"Humanidades Digitais, Distant Reading e Cognitivismo",era:"Digital e Cognitivo",per:"Anos 2000 – Presente",foco:"Megadados, algoritmos e neurociência aplicados à literatura",th:["Franco Moretti","Matthew Jockers","Ted Underwood","Lisa Zunshine"],
+body:`<div class="ms"><div class="ms-h">Distant Reading (Franco Moretti)</div>
+<p class="mp">Em vez de ler <em>atentamente</em> cem romances, o Distant Reading usa computadores para processar e extrair padrões de <strong style="color:var(--go)">dezenas de milhares de obras simultaneamente</strong>. A pergunta muda: não "o que este texto significa?" mas "que padrões emergem de toda uma tradição literária ao longo de séculos?"</p></div>
+<div class="ms"><div class="ms-h">Ferramentas e Abordagens</div>
+<span class="pill"><strong>Distant Reading</strong> — análise macroscópica de grandes corpus textuais</span>
+<span class="pill"><strong>Estilometria</strong> — atribuição de autoria por análise estatística de estilo</span>
+<span class="pill"><strong>Topic Modeling (LDA)</strong> — identificação computacional de temas em corpora</span>
+<span class="pill"><strong>Cognitivismo literário</strong> — como os circuitos neurais processam ficção e metáfora</span>
+<span class="pill"><strong>Simulação mental</strong> — Zunshine: a ficção como "prótese" cognitiva para a empatia</span>
+<span class="pill"><strong>IA Generativa e autoria</strong> — questões emergentes de copyright e criatividade</span></div>
+<div class="ms"><div class="ms-h">Pensadores</div>
+<div class="badges"><span class="badge">Franco Moretti</span><span class="badge">Matthew Jockers</span><span class="badge">Ted Underwood</span><span class="badge">Lisa Zunshine</span><span class="badge">David Bamman</span></div></div>`},
+
+{n:"25",name:"Barroco Ibérico e Luso-Brasileiro",era:"Barroco",per:"Séc. XVII – Início Séc. XVIII",foco:"Dualismo matéria/espírito, jogo de opostos e exuberância formal na literatura colonial",th:["Gregório de Matos","Padre Antônio Vieira","Bento Teixeira","Góngora"],
+body:`<div class="ms"><div class="ms-h">O Conflito como Essência</div>
+<p class="mp">O Barroco surge como expressão da crise do humanismo renascentista e das tensões da Contrarreforma. No Brasil, é o primeiro estilo literário — produto da colonização e da ambiguidade entre o projeto europeu e a realidade colonial. Toda a sua estética é estruturada na <strong style="color:var(--go)">contradição</strong>: entre matéria e espírito, pecado e salvação, fé e dúvida.</p></div>
+<div class="ms"><div class="ms-h">Duas Vertentes</div>
+<span class="pill"><strong>Conceptismo</strong> — jogo de ideias e raciocínios engenhosos; argúcia intelectual (Vieira)</span>
+<span class="pill"><strong>Cultismo / Gongorismo</strong> — jogo de imagens sensoriais, linguagem ornamentada e obscura</span>
+<span class="pill"><strong>Antítese e Paradoxo</strong> — estrutura dual como princípio estético central</span>
+<span class="pill"><strong>Carpe Diem</strong> — consciência da efemeridade da beleza e da vida</span></div>
+<div class="ms"><div class="ms-h">No Brasil</div>
+<p class="mp"><strong style="color:var(--go)">Gregório de Matos</strong> ("Boca do Inferno"): poesia lírica sacra, erótica e satírica devastadora. <strong style="color:var(--go)">Padre Antônio Vieira</strong>: sermões magistrais de conceptismo denso e argúcia retórica — o <em>Sermão da Sexagésima</em> (1655) defende a Palavra de Deus contra a pregação vazia.</p></div>
+<div class="ms"><div class="ms-h">Pensadores e Autores</div>
+<div class="badges"><span class="badge">Gregório de Matos</span><span class="badge">Padre Antônio Vieira</span><span class="badge">Bento Teixeira</span><span class="badge">Luis de Góngora</span><span class="badge">Francisco de Quevedo</span></div></div>`},
+
+{n:"26",name:"Arcadismo e Neoclassicismo Luso-Brasileiro",era:"Arcadismo",per:"Séc. XVIII",foco:"Razão, simplicidade e retorno ao natural em oposição ao artificialismo barroco",th:["Cláudio Manuel da Costa","Tomás Antônio Gonzaga","Basílio da Gama","Santa Rita Durão"],
+body:`<div class="ms"><div class="ms-h">A Reação Iluminista</div>
+<p class="mp">O Arcadismo, sob influência do Iluminismo europeu, combate o excesso barroco com clareza, equilíbrio e evocação do mundo pastoral. No Brasil, surge ligado à <strong style="color:var(--go)">Inconfidência Mineira</strong> — literatura como expressão de ideais de liberdade e de identidade colonial emergente.</p></div>
+<div class="ms"><div class="ms-h">Conceitos e Preceitos</div>
+<span class="pill"><strong>Inutilia Truncat</strong> — cortar o inútil; simplicidade como ideal estético</span>
+<span class="pill"><strong>Locus Amoenus</strong> — o lugar aprazível; natureza idealizada e bucólica</span>
+<span class="pill"><strong>Árcade</strong> — o poeta assume pseudônimo pastoral e máscara bucólica</span>
+<span class="pill"><strong>Fugere Urbem</strong> — fuga da cidade para a natureza simples e pura</span>
+<span class="pill"><strong>Aurea Mediocritas</strong> — a mediocridade dourada; ideal horaciano de vida modesta</span></div>
+<div class="ms"><div class="ms-h">Autores e Obras</div>
+<p class="mp"><strong style="color:var(--go)">Tomás Antônio Gonzaga</strong>: <em>Marília de Dirceu</em> — amor e saudade em sonetos e liras, escritos na prisão após a Inconfidência. <strong style="color:var(--go)">Basílio da Gama</strong>: <em>O Uraguai</em> (1769) — épico com crítica ao jesuitismo, precursor do indianismo.</p></div>
+<div class="ms"><div class="ms-h">Pensadores e Autores</div>
+<div class="badges"><span class="badge">Cláudio Manuel da Costa</span><span class="badge">Tomás Antônio Gonzaga</span><span class="badge">Basílio da Gama</span><span class="badge">Santa Rita Durão</span><span class="badge">Silva Alvarenga</span></div></div>`},
+
+{n:"27",name:"Romantismo Brasileiro",era:"Romantismo BR",per:"1836 – 1881",foco:"Subjetivismo, indianismo, nacionalismo e afirmação da identidade literária brasileira",th:["Gonçalves Dias","José de Alencar","Álvares de Azevedo","Castro Alves"],
+body:`<div class="ms"><div class="ms-h">A Afirmação da Identidade Nacional</div>
+<p class="mp">O Romantismo brasileiro nasce com <em>Suspiros Poéticos e Saudades</em> de Gonçalves de Magalhães (1836). Após a Independência, a literatura torna-se instrumento de construção da identidade nacional, com o <strong style="color:var(--go)">Indianismo</strong> como motor simbólico — o índio como herói fundador do país.</p></div>
+<div class="ms"><div class="ms-h">Três Gerações</div>
+<span class="pill"><strong>1ª Geração (Indianismo)</strong> — Gonçalves Dias: "I-Juca Pirama", "Canção do Exílio"</span>
+<span class="pill"><strong>2ª Geração (Ultra-romantismo)</strong> — Álvares de Azevedo: mal do século, spleen, "Noite na Taverna"</span>
+<span class="pill"><strong>3ª Geração (Condoreirismo)</strong> — Castro Alves: poesia social e abolicionista, "O Navio Negreiro"</span>
+<span class="pill"><strong>Prosa Romântica</strong> — José de Alencar: romances urbanos, regionais e indianistas</span></div>
+<div class="ms"><div class="ms-h">Características</div>
+<p class="mp">Egocentrismo, subjetivismo, sentimentalismo, liberdade formal, idealização da natureza e da mulher, fuga da realidade imediata para o passado ou o exótico.</p></div>
+<div class="ms"><div class="ms-h">Autores</div>
+<div class="badges"><span class="badge">Gonçalves Dias</span><span class="badge">José de Alencar</span><span class="badge">Álvares de Azevedo</span><span class="badge">Castro Alves</span><span class="badge">Visconde de Taunay</span></div></div>`},
+
+{n:"28",name:"Realismo, Naturalismo e Machado de Assis",era:"Realismo / Naturalismo",per:"1881 – 1902",foco:"Objetividade, análise psicológica e determinismo científico na prosa brasileira",th:["Machado de Assis","Aluísio Azevedo","Raul Pompeia","Roberto Schwarz"],
+body:`<div class="ms"><div class="ms-h">A Ruptura com a Idealização</div>
+<p class="mp">O marco inaugural é <em>Memórias Póstumas de Brás Cubas</em> (1881) de Machado de Assis. O Realismo abandona o sentimentalismo romântico para retratar a realidade social com objetividade e ironia. O Naturalismo radicaliza: aplica o determinismo biológico e social de Zola ao Brasil.</p></div>
+<div class="ms"><div class="ms-h">Conceitos</div>
+<span class="pill"><strong>Narrador Não-Confiável</strong> — Machado: narrador em primeira pessoa que ilude e mente</span>
+<span class="pill"><strong>Determinismo</strong> — raça, meio e momento determinam o indivíduo (Taine/Naturalismo)</span>
+<span class="pill"><strong>Análise Psicológica</strong> — dissecação dos vícios, hipocrisias e contradições burguesas</span>
+<span class="pill"><strong>Ideias Fora do Lugar</strong> — Roberto Schwarz: liberalismo importado vs. realidade escravocrata</span></div>
+<div class="ms"><div class="ms-h">Machado de Assis</div>
+<p class="mp">O maior escritor da literatura brasileira. <em>Dom Casmurro</em> (1899): a questão de Capitu — ambiguidade total, impossibilidade de decidir. Roberto Schwarz lê em Machado as contradições estruturais do Brasil: as "ideias fora do lugar", o liberalismo europeu importado por uma sociedade escravocrata.</p></div>
+<div class="ms"><div class="ms-h">Autores</div>
+<div class="badges"><span class="badge">Machado de Assis</span><span class="badge">Aluísio Azevedo</span><span class="badge">Raul Pompeia</span><span class="badge">Adolfo Caminha</span><span class="badge">Roberto Schwarz</span></div></div>`},
+
+{n:"29",name:"Simbolismo, Parnasianismo e Pré-Modernismo",era:"Fin-de-siècle",per:"1893 – 1922",foco:"Arte pela arte, musicalidade simbolista e transição crítica para 1922",th:["Cruz e Sousa","Olavo Bilac","Lima Barreto","Euclides da Cunha"],
+body:`<div class="ms"><div class="ms-h">Duas Estéticas Simultâneas</div>
+<p class="mp">O fim do séc. XIX produz dois movimentos coexistentes e opostos: o <strong style="color:var(--go)">Parnasianismo</strong> (culto da forma, objetividade impessoal) e o <strong style="color:var(--go)">Simbolismo</strong> (subjetivismo, musicalidade, misticismo). O Pré-Modernismo abre fissuras no academicismo e prepara o terreno para 1922.</p></div>
+<div class="ms"><div class="ms-h">Parnasianismo</div>
+<span class="pill"><strong>Arte pela Arte</strong> — a beleza formal como único critério estético legítimo</span>
+<span class="pill"><strong>Rigor Métrico</strong> — soneto perfeito, rimas ricas e raras, vocabulário erudito</span>
+<span class="pill"><strong>Olavo Bilac</strong> — "Língua Portuguesa": culto à língua como herança sagrada</span></div>
+<div class="ms"><div class="ms-h">Simbolismo</div>
+<span class="pill"><strong>Sugestão</strong> — não nomear, mas sugerir; a poesia como música acima de tudo</span>
+<span class="pill"><strong>Sinestesia</strong> — fusão de sentidos: o visível que soa, o audível que tem cor</span>
+<span class="pill"><strong>Cruz e Sousa</strong> — "Antífona", "Broquéis": misticismo, negritude e exclusão social</span></div>
+<div class="ms"><div class="ms-h">Pré-Modernismo</div>
+<p class="mp"><strong style="color:var(--go)">Euclides da Cunha</strong> (<em>Os Sertões</em>, 1902): a epopeia do sertão, denúncia do massacre de Canudos. <strong style="color:var(--go)">Lima Barreto</strong>: crítica social do Rio republicano, voz do marginalizado.</p></div>
+<div class="ms"><div class="ms-h">Autores</div>
+<div class="badges"><span class="badge">Cruz e Sousa</span><span class="badge">Olavo Bilac</span><span class="badge">Alphonsus de Guimaraens</span><span class="badge">Lima Barreto</span><span class="badge">Euclides da Cunha</span></div></div>`},
+
+{n:"30",name:"Modernismo Brasileiro",era:"Modernismo BR",per:"1922 – 1945",foco:"Ruptura, experimentação e construção da identidade cultural brasileira moderna",th:["Mário de Andrade","Oswald de Andrade","Carlos Drummond de Andrade","João Cabral de Melo Neto"],
+body:`<div class="ms"><div class="ms-h">A Semana de Arte Moderna (1922)</div>
+<p class="mp">Fevereiro de 1922, Teatro Municipal de São Paulo: a Semana de Arte Moderna marca a ruptura definitiva com o academicismo parnasiano. O Modernismo brasileiro ocorre em três fases — a <strong style="color:var(--go)">heroica</strong> (1922–1930, experimentação e ruptura), a de <strong style="color:var(--go)">consolidação</strong> (1930–1945, engajamento social) e o <strong style="color:var(--go)">Modernismo tardio</strong> (Geração de 45 e Concretismo).</p></div>
+<div class="ms"><div class="ms-h">Conceitos Fundamentais</div>
+<span class="pill"><strong>Antropofagia</strong> — Oswald: devoração criativa da cultura estrangeira para criar síntese nacional</span>
+<span class="pill"><strong>Verso Livre</strong> — abandono da métrica e rima obrigatórias</span>
+<span class="pill"><strong>Linguagem Coloquial</strong> — incorporação do falar brasileiro popular; sintaxe falada</span>
+<span class="pill"><strong>Paideuma</strong> — Haroldo de Campos: seleção de obras do passado como referências vivas</span>
+<span class="pill"><strong>Transcriação</strong> — Haroldo: tradução criativa que inventa enquanto traduz</span>
+<span class="pill"><strong>Engenharia Poética</strong> — João Cabral: poesia como máquina, rigor formal anti-lírico</span></div>
+<div class="ms"><div class="ms-h">Figuras Centrais</div>
+<p class="mp"><strong style="color:var(--go)">Mário de Andrade</strong>: <em>Macunaíma</em> (1928) — o herói sem caráter, síntese mítica do Brasil. <strong style="color:var(--go)">Oswald de Andrade</strong>: <em>Manifesto Antropófago</em> (1928). <strong style="color:var(--go)">Carlos Drummond</strong>: poesia do cotidiano, ironia e humanismo. <strong style="color:var(--go)">Graciliano Ramos</strong>: prosa seca, denúncia social, <em>Vidas Secas</em> (1938).</p></div>
+<div class="ms"><div class="ms-h">Autores</div>
+<div class="badges"><span class="badge">Mário de Andrade</span><span class="badge">Oswald de Andrade</span><span class="badge">Manuel Bandeira</span><span class="badge">Carlos Drummond</span><span class="badge">João Cabral</span><span class="badge">Graciliano Ramos</span></div></div>`}
+];
+
+// ── DATA: TIMELINE ───────────────────────────────────────────────────────────
+const TL=[
+  {era:"Antiguidade",per:"Séc. V a.C. – Séc. I d.C.",name:"Poética Clássica",desc:"Platão, Aristóteles, mímesis, catarse, verossimilhança",idx:0},
+  {era:"Idade Média",per:"Séc. V – XV",name:"Hermenêutica Patrística",desc:"Alegorese, quatro sentidos de Dante, Santo Agostinho",idx:1},
+  {era:"Renascimento",per:"Séc. XV – XVI",name:"Humanismo e Renascimento",desc:"Defesa da poesia, regras neoclássicas, Philip Sidney",idx:2},
+  {era:"Iluminismo",per:"Séc. XVII – XVIII",name:"Neoclassicismo e Iluminismo",desc:"Razão estética, Boileau, autonomia da arte em Kant",idx:3},
+  {era:"Romantismo",per:"Fim Séc. XVIII – XIX",name:"Romantismo e Crítica Biográfica",desc:"Gênio criador, teoria expressiva, Wordsworth, Sainte-Beuve",idx:4},
+  {era:"Positivismo",per:"Séc. XIX",name:"Positivismo e Determinismo",desc:"Taine: Raça, Meio e Momento — literatura como ciência",idx:5},
+  {era:"Modernismo",per:"Início Séc. XX",name:"Estilística e Auerbach",desc:"Desvio da norma, Spitzer, Auerbach — Mimesis (1946)",idx:6},
+  {era:"Vanguardas",per:"Anos 1910–20",name:"Formalismo Russo",desc:"Literariedade, estranhamento, Chklovski, Jakobson",idx:7},
+  {era:"Dialogismo",per:"Anos 1920–30",name:"Círculo de Bakhtin",desc:"Polifonia, heteroglossia, cronotopo, carnavalização",idx:8},
+  {era:"New Criticism",per:"Anos 1930–50",name:"Nova Crítica",desc:"Close reading, falácias intencional e afetiva, T.S. Eliot",idx:9},
+  {era:"Psicanálise",per:"Anos 1930–50",name:"Psicanálise e Mitocrítica",desc:"Freud, Lacan, Jung, arquétipos, Northrop Frye",idx:10},
+  {era:"Estruturalismo",per:"Anos 1950–60",name:"Estruturalismo e Semiótica",desc:"Saussure, Barthes, Greimas, Genette, Todorov",idx:13},
+  {era:"Pós-Estruturalismo",per:"Anos 1960–70",name:"Desconstrução",desc:"Derrida, Foucault, différance, função-autor",idx:14},
+  {era:"Recepção",per:"Anos 1970",name:"Estética da Recepção",desc:"Jauss, Iser, horizonte de expectativas, leitor-modelo",idx:15},
+  {era:"Feminismo",per:"Anos 1970–80",name:"Crítica Feminista",desc:"Showalter, Cixous, ginocrítica, écriture féminine",idx:16},
+  {era:"Pós-Colonial",per:"Anos 1980–90",name:"Pós-Colonialismo",desc:"Said, Spivak, Bhabha, orientalismo, hibridismo",idx:18},
+  {era:"Queer",per:"Anos 1990",name:"Teoria Queer",desc:"Butler, Sedgwick, performatividade de gênero",idx:19},
+  {era:"Ecocrítica",per:"Anos 1990–Pres.",name:"Ecocrítica e Zoopoética",desc:"Buell, Morton, Antropoceno, vidas não-humanas",idx:21},
+  {era:"Digital",per:"Anos 2000–Pres.",name:"Humanidades Digitais",desc:"Moretti, Distant Reading, estilometria, cognitivismo",idx:23},
+  {era:"Barroco BR",per:"Séc. XVII – XVIII",name:"Barroco Luso-Brasileiro",desc:"Gregório de Matos, Vieira, conceptismo, cultismo, dualismo matéria-espírito",idx:24},
+  {era:"Arcadismo",per:"Séc. XVIII",name:"Arcadismo Luso-Brasileiro",desc:"Gonzaga, Basílio da Gama, Iluminismo, Inconfidência Mineira",idx:25},
+  {era:"Romantismo BR",per:"1836 – 1881",name:"Romantismo Brasileiro",desc:"Gonçalves Dias, Alencar, Castro Alves, indianismo, condoreirismo",idx:26},
+  {era:"Realismo/Nat.",per:"1881 – 1902",name:"Realismo e Naturalismo",desc:"Machado de Assis, Aluísio Azevedo, Dom Casmurro, O Cortiço",idx:27},
+  {era:"Fin-de-siècle",per:"1893 – 1922",name:"Simbolismo e Parnasianismo",desc:"Cruz e Sousa, Bilac, Arte pela Arte, musicalidade simbolista",idx:28},
+  {era:"Modernismo BR",per:"1922 – 1945",name:"Modernismo Brasileiro",desc:"Semana de 1922, Oswald, Mário, Drummond, Antropofagia, verso livre",idx:29}
+];
+
+// ── DATA: GLOSSÁRIO ──────────────────────────────────────────────────────────
+const GL=[
+  {t:"Mímesis",d:"Conceito central da poética clássica: a imitação da natureza ou da ação humana. Em Platão, é perigosa (cópia da cópia das Ideias); em Aristóteles, é aprendizado e prazer natural ao ser humano."},
+  {t:"Catarse",d:"Termo aristotélico da Poética: a 'purgação' ou 'clarificação' das emoções de piedade e terror provocada pela tragédia. Aristóteles inverte a crítica platônica: a emoção artística é psicologicamente benéfica."},
+  {t:"Literariedade",d:"Conceito forjado por Roman Jakobson (Formalismo Russo): aquilo que faz de um texto verbal uma obra literária — o conjunto de procedimentos formais que tornam a linguagem opaca e autocentrada."},
+  {t:"Ostranenie (Estranhamento)",d:"De Viktor Chklovski (1917): o efeito de desfamiliarização produzido pela arte. A arte existe para tirar os objetos do cotidiano automático e fazê-los ser percebidos de novo, como se pela primeira vez."},
+  {t:"Dialogismo",d:"Conceito bakhtiniano: toda enunciação é fundamentalmente dialógica — é sempre uma resposta a enunciações anteriores e antecipa respostas futuras. Não há palavra 'neutra'; toda palavra está atravessada por vozes sociais."},
+  {t:"Polifonia",d:"Em Bakhtin, o romance polifônico (como os de Dostoiévski) apresenta múltiplas consciências independentes e equipolentes, sem que a voz do autor as domine ou hierarquize."},
+  {t:"Cronotopo",d:"Conceito bakhtiniano: a fusão inseparável de espaço e tempo em formas literárias específicas. O cronotopo da estrada, do salão, do castelo gótico — cada um organiza o mundo representado de modo distinto, definindo o gênero literário."},
+  {t:"Intertextualidade",d:"Termo cunhado por Julia Kristeva a partir de Bakhtin: todo texto é um mosaico de citações, absorções e transformações de outros textos. Não existe texto que não dialogue com o tecido infinito da escrita já produzida."},
+  {t:"Différance",d:"Neologismo de Jacques Derrida: o sentido não é nunca presente, mas sempre diferido — adiado indefinidamente na cadeia dos significantes. O termo joga com diferir (ser diferente) e deferir (adiar a presença plena do sentido)."},
+  {t:"Horizonte de Expectativas",d:"Conceito de Hans Robert Jauss (Estética da Recepção): o conjunto de normas, convenções e expectativas estéticas que um leitor historicamente situado traz para a leitura. Uma obra inovadora opera uma 'mudança de horizonte' ao transgredi-lo."},
+  {t:"Falácia Intencional",d:"Conceito da New Criticism (Wimsatt & Beardsley, 1946): o erro crítico de usar as intenções declaradas ou inferidas do autor para determinar o sentido da obra. O texto é um objeto autônomo — a intenção do autor é irrelevante."},
+  {t:"Falácia Afetiva",d:"Contraparte da Falácia Intencional: o erro de julgar a obra pelo efeito emocional que produz no leitor individual. O impressionismo crítico é seu exemplo-tipo. A obra deve ser avaliada em si mesma, pelos seus procedimentos internos."},
+  {t:"Morte do Autor",d:"Ensaio de Roland Barthes (1967): a 'morte' simbólica do autor como instância determinante do sentido textual. 'O nascimento do leitor deve ser pago com a morte do Autor.' O texto é um tecido de citações sem origem única."},
+  {t:"Função-Autor",d:"Conceito de Michel Foucault ('O que é um autor?', 1969): o autor não é uma pessoa real com intenções psicológicas, mas uma 'função discursiva' — um princípio de agrupamento e classificação de discursos que varia histórica e culturalmente."},
+  {t:"Verossimilhança",d:"Da Poética de Aristóteles (to eikós): aquilo que é possível e provável, em oposição ao que é factualmente verdadeiro. A literatura não precisa relatar fatos reais, mas criar um mundo internamente coerente e plausível segundo suas próprias leis."},
+  {t:"Dulce et Utile",d:"Máxima de Horácio (Ars Poetica): a boa literatura deve ao mesmo tempo deleitar (dulce) e instruir (utile). O prazer estético e o ensinamento moral/intelectual não são opostos, mas complementares no ideal clássico."},
+  {t:"Sistema Literário",d:"Conceito de Antonio Candido (Formação da Literatura Brasileira, 1959): a literatura é um sistema articulado entre três elementos interdependentes: autor, obra e público. Só há 'literatura nacional' quando este sistema se estabelece historicamente."},
+  {t:"Close Reading",d:"Método de leitura atenta, lenta e sistemática desenvolvido pela New Criticism: análise minuciosa do texto em todos os seus níveis (fonético, morfológico, sintático, semântico, retórico). Cada palavra é escolhida; nada é ornamento supérfluo."},
+  {t:"Desconstrução",d:"Método filosófico-crítico de Jacques Derrida: consiste em revelar, dentro de qualquer texto ou sistema de pensamento, as contradições internas e as hierarquias binárias (presença/ausência, fala/escrita) que o texto constrói e simultaneamente subverte."},
+  {t:"Performatividade",d:"Conceito central de Judith Butler (Problemas de Gênero, 1990): o gênero não é uma essência biológica nem uma construção social fixa, mas um efeito produzido pela repetição de atos, gestos e discursos. 'Ser mulher' não é um estado, mas um fazer reiterado."},
+  {t:"Hibridismo Cultural",d:"Conceito de Homi Bhabha: a identidade cultural pós-colonial é um 'terceiro espaço' de negociação que subverte e transforma tanto a cultura do colonizador quanto a do colonizado. O híbrido não é simples mistura, mas diferença produtiva."},
+  {t:"Ginocrítica",d:"Proposta de Elaine Showalter: o estudo da mulher como produtora de sentido literário — autora, não apenas personagem ou leitora. A ginocrítica constrói uma tradição literária feminina própria, com padrões, temas, formas e história específicos."},
+  {t:"Paideuma",d:"Conceito de Ezra Pound retomado pelos poetas concretos brasileiros (Haroldo de Campos, Augusto de Campos): o conjunto de obras do passado que um grupo de artistas seleciona como referências vivas e relevantes para a criação presente."},
+  {t:"Arquétipo",d:"Em C.G. Jung e Northrop Frye: padrões universais que residem no inconsciente coletivo da humanidade e se manifestam nas narrativas literárias. Exemplos: o Herói, a Sombra, o Mentor, a Grande Mãe, o Trickster."},
+  {t:"Hermenêutica da Suspeita",d:"Expressão de Paul Ricœur para o método crítico herdado de Marx, Freud e Nietzsche: ler o texto buscando o que ele oculta — ideologia, inconsciente, vontade de poder. O crítico suspeita do sentido aparente e busca desmascarar o oculto."},
+  {t:"Pós-Crítica",d:"Movimento contemporâneo liderado por Rita Felski (The Limits of Critique, 2015): rejeição da hermenêutica da suspeita como método exclusivo. A pós-crítica defende leituras que reparem, encantem e construam vínculos afetivos com os textos."},
+  {t:"Distant Reading",d:"Método de Franco Moretti: análise de grandes corpus literários (dezenas de milhares de obras) com auxílio de computadores e métodos quantitativos. Revela padrões históricos macro que a leitura humana individual não pode detectar."},
+  {t:"Fábula vs. Sjužet",d:"Distinção fundamental do Formalismo Russo: a fábula é a história em ordem cronológica natural (os eventos como aconteceram); o sjužet é a forma como esses eventos são organizados e apresentados pelo texto literário."},
+  {t:"Aura",d:"Conceito de Walter Benjamin (1936): a qualidade de autenticidade única, presença e singularidade da obra de arte original. A reprodução técnica em massa destrói a aura ao multiplicar infinitamente o que era único — com consequências políticas ambivalentes."},
+  {t:"Subalterno",d:"Conceito de Gayatri Spivak a partir de Gramsci: o grupo social que não tem acesso à representação nos sistemas hegemônicos. A pergunta 'O subalterno pode falar?' questiona se, mesmo quando o subalterno fala, ele é ouvido dentro desses sistemas."},
+  {t:"Fortuna Crítica",d:"Levantamento exaustivo de tudo o que já foi publicado sobre um autor e uma obra: histórico biográfico, críticas especializadas, prêmios, escola literária e recepção acadêmica ao longo do tempo. É o passo metodológico inicial em qualquer pesquisa literária científica. Sem mapear a fortuna crítica, o pesquisador arrisca repetir análises já feitas ou ignorar debates essenciais."},
+  {t:"Ficcionalidade",d:"A propriedade pela qual a literatura cria universos imaginários regidos pela verossimilhança e pela lógica interna da obra. A ficção não se confunde com o 'falso' — ela capta dimensões da realidade por meio de um pacto ficcional entre autor e leitor. Trabalhada por Aristóteles (verossimilhança), Umberto Eco (Seis Passeios pelos Bosques da Ficção) e Käte Hamburger (A Lógica da Ficção)."},
+  {t:"Correlato Objetivo",d:"Conceito de T.S. Eliot e Wellek & Warren: a obra literária é uma estrutura estética objetiva que 'externaliza' a emoção subjetiva numa forma transmissível. A obra não é o estado emocional bruto do autor, mas um objeto que funciona segundo suas próprias leis internas — oferecendo ao leitor uma percepção de qualidade agradável e interessante como 'correlato' de um sentir."},
+  {t:"Leitor Profissional",d:"Conceito pedagógico que diferencia o consumo passivo do texto da análise científica. O leitor profissional (estudante/pesquisador) utiliza ferramentas teóricas para problematizar a narrativa, constrói fortuna crítica e arcabouço metodológico. Distinto do leitor comum, cuja leitura é hedonista e descompromissada. O leitor profissional transforma o ato de ler em processo de investigação intelectual."},
+  {t:"Monomito (Jornada do Herói)",d:"Estrutura narrativa arquetípica descrita por Joseph Campbell (O Herói de Mil Faces, 1949): toda aventura heróica segue as etapas de Partida (chamado à aventura, recusa, travessia do limiar), Iniciação (provas, revelação, transformação) e Retorno (ressurreição, elixir). Christopher Vogler adaptou o modelo para o roteiro cinematográfico em A Jornada do Escritor (2006). Presente em Odisseia, Divina Comédia, Harry Potter, Star Wars."},
+  {t:"Antropofagia",d:"Manifesto estético-filosófico de Oswald de Andrade (Manifesto Antropófago, 1928): a proposta de 'devorar' criativamente a cultura estrangeira para produzir algo autenticamente brasileiro — Transformação do Tabu em Totem. Inversão do complexo colonial: em vez de copiar passivamente, o artista brasileiro digere e reinventa o que recebe de fora, criando síntese nacional original."},
+  {t:"Arcabouço Teórico",d:"Em metodologia da pesquisa literária: a seleção das correntes teórico-críticas (Formalismo, Estruturalismo, Marxismo, Feminismo, Pós-colonialismo etc.) que servirão de fundamento para a problematização e análise de uma obra. O arcabouço teórico determina quais aspectos do texto serão privilegiados e quais perguntas serão feitas ao corpus."},
+  {t:"Transcriação",d:"Conceito de Haroldo de Campos: modalidade de tradução literária criativa que não apenas transpõe o sentido, mas recria o efeito estético, sonoro e formal do original em outra língua, podendo produzir uma obra autônoma e inventiva. Diferente da tradução convencional (que busca equivalência semântica), a transcriação 'inventa' ao traduzir. Haroldo aplicou o conceito a Dante, Goethe e a poesia chinesa."},
+  {t:"Verso Livre",d:"Modalidade poética que abandona o esquema fixo de métrica e rima obrigatórias, liberalizando o poema da contagem de sílabas e dos padrões estróficos clássicos. Não equivale à ausência de ritmo — o verso livre possui ritmo orgânico, interno, determinado pelo fluxo do sentido e da fala. No Brasil, o Modernismo de 1922 consagrou o verso livre como ruptura simbólica com o Parnasianismo."},
+  {t:"Engenharia Poética",d:"Conceito central da poética de João Cabral de Melo Neto: a poesia entendida como construção racional e rigorosa, análoga à engenharia e à arquitetura. O poeta deve trabalhar com a dureza da pedra e a precisão do cálculo, em oposição ao lirismo subjetivo e ao automatismo. Sua obra (<em>Morte e Vida Severina</em>, <em>A Educação pela Pedra</em>) pratica essa 'poesia substantiva'."}
+];
+
+// ── DATA: QUIZ ───────────────────────────────────────────────────────────────
+const QD=[
+  {q:"Qual conceito de Aristóteles descreve a 'purgação emocional' provocada pela tragédia, revertendo a crítica platônica à poesia?",
+   o:["Mímesis","Catarse","Verossimilhança","Dulce et Utile"],c:1,
+   e:"A <strong>catarse</strong> (Poética, Aristóteles) é a purgação das emoções de piedade e terror. Aristóteles a usa para defender a poesia contra Platão: longe de ser moralmente perigosa, a tragédia tem efeito psicologicamente benéfico."},
+  {q:"Viktor Chklovski, do Formalismo Russo, cunhou o conceito de 'ostranenie'. O que ele designa?",
+   o:["A imitação fiel da realidade histórica","O efeito de estranhamento/desfamiliarização produzido pela arte","A análise biográfica do autor","A leitura alegórica dos textos medievais em quatro sentidos"],c:1,
+   e:"<strong>Ostranenie</strong> (estranhamento) é o procedimento artístico que retira objetos e situações cotidianas do automatismo perceptivo, fazendo-os ser percebidos de novo como se pela primeira vez. Para Chklovski (1917), este é o propósito essencial da arte."},
+  {q:"O conceito de 'horizonte de expectativas', central na Estética da Recepção, foi desenvolvido por:",
+   o:["Wolfgang Iser","Roland Barthes","Hans Robert Jauss","Stanley Fish"],c:2,
+   e:"<strong>Hans Robert Jauss</strong> (Escola de Constança) desenvolveu o conceito de 'horizonte de expectativas' — o repertório cultural e estético do leitor historicamente situado. Uma obra inovadora opera uma 'mudança de horizonte' ao transgredi-lo."},
+  {q:"Em 'A Morte do Autor' (1967), Roland Barthes argumenta que:",
+   o:["O autor determina o único sentido legítimo de sua obra","O leitor deve ignorar o texto e focar somente na biografia do autor","O sentido do texto migra do autor para o texto/leitor no ato da leitura","A literatura não pode ter mais de uma interpretação válida"],c:2,
+   e:"Barthes decreta que o <strong>sentido do texto</strong> não pertence ao autor, que morre simbolicamente no ato da escrita. 'O nascimento do leitor deve ser pago com a morte do Autor.' O texto é um tecido de citações sem origem."},
+  {q:"Qual pensador desenvolveu o conceito de 'différance' para demonstrar a instabilidade radical e o adiamento infinito do sentido linguístico?",
+   o:["Michel Foucault","Jacques Derrida","Julia Kristeva","Paul Ricœur"],c:1,
+   e:"<strong>Jacques Derrida</strong> criou o neologismo 'différance' (com -a, inaudível na fala francesa) para designar que o sentido nunca está presente como essência plena, mas sempre diferido/adiado na cadeia dos significantes — fundamento da desconstrução."},
+  {q:"O conceito de 'sistema literário' (autor, obra e público) como requisito para a existência de uma literatura nacional foi formulado pelo crítico brasileiro:",
+   o:["Roberto Schwarz","Afrânio Coutinho","Antonio Candido","Haroldo de Campos"],c:2,
+   e:"<strong>Antonio Candido</strong>, em <em>Formação da Literatura Brasileira</em> (1959), definiu 'sistema literário' como a articulação dinâmica entre autor, obra e público em circuito permanente. Sem os três polos historicamente estabelecidos, não há literatura nacional."},
+  {q:"Mikhail Bakhtin denomina de 'polifonia' o recurso literário pelo qual:",
+   o:["O texto incorpora múltiplos temas simultâneos sem hierarquia","O romance apresenta múltiplas vozes independentes e equipolentes, sem hierarquia autoral","O leitor pode construir interpretações radicalmente distintas do mesmo texto","Os personagens alternam entre verso e prosa"],c:1,
+   e:"A <strong>polifonia</strong>, que Bakhtin identifica nos romances de Dostoiévski, designa a presença de múltiplas consciências plenamente desenvolvidas e equipolentes — cada personagem tem sua visão de mundo própria, não reduzida à perspectiva do narrador."},
+  {q:"Qual das alternativas descreve corretamente a 'Falácia Intencional' (Wimsatt & Beardsley, 1946)?",
+   o:["O erro de ler o texto ignorando seu contexto histórico e social","O erro de julgar e interpretar a obra pela intenção declarada ou inferida do autor","O erro de aplicar conceitos psicanalíticos à análise de personagens fictícios","O erro de considerar o efeito emocional no leitor como critério de valor literário"],c:1,
+   e:"A <strong>Falácia Intencional</strong> é o equívoco crítico de usar as intenções do autor para determinar o sentido da obra. Para a New Criticism, o texto é um objeto autônomo — a intenção do autor é irrelevante e não determinante."},
+  {q:"A ginocrítica, proposta por Elaine Showalter na crítica feminista, consiste em:",
+   o:["Aplicar a psicanálise freudiana às personagens femininas da literatura masculina","Estudar como a mulher é representada como personagem na literatura escrita por homens","Construir e analisar uma tradição literária feminina a partir da mulher como produtora de sentido","Analisar os arquétipos femininos junguianos na literatura universal"],c:2,
+   e:"A <strong>ginocrítica</strong> de Showalter: em vez de estudar a imagem da mulher na literatura escrita por homens, ela constrói e analisa uma <em>tradição literária feminina própria</em>, com autoras, temas, formas e história específicos."},
+  {q:"Para Wolfgang Iser (Estética da Recepção), o que são as 'lacunas' (Leerstellen) do texto literário?",
+   o:["Erros gramaticais propositais como procedimento de estranhamento","Os espaços de indeterminação textual que exigem participação ativa do leitor para serem preenchidos","As partes censuradas de obras proibidas por autoridades","As referências culturais obscuras que o leitor contemporâneo não consegue decodificar"],c:1,
+   e:"Iser descreve o texto literário como estruturalmente incompleto: ele contém <strong>lacunas</strong> ou lugares de indeterminação que convocam o leitor a participar ativamente da construção do sentido. O texto nunca é um todo fechado e autossuficiente."},
+  {q:"Qual das opções descreve corretamente o conceito de 'literariedade', cunhado pelos formalistas russos?",
+   o:["A capacidade de uma obra de representar com fidelidade a realidade social e histórica","O conjunto de procedimentos formais que tornam a linguagem opaca, voltada para si mesma","O valor estético definido pela crítica acadêmica e pelo processo de canonização","A propriedade de textos que narram histórias ficcionais com personagens verossímeis"],c:1,
+   e:"A <strong>literariedade</strong> (literaturnost), conceito de Roman Jakobson e os formalistas russos, designa aquilo que faz de um texto verbal uma obra literária: os procedimentos que tornam a linguagem opaca e autocentrada, fazendo com que a mensagem chame atenção para si mesma — a chamada <strong>função poética</strong> dominante. Não é conteúdo, mas modo de elaboração da linguagem."},
+  {q:"O Manifesto Antropófago (1928) de Oswald de Andrade propõe qual operação cultural como fundamento da criação literária e artística brasileira?",
+   o:["Imitação fiel dos modelos europeus clássicos como forma de alcançar excelência estética","Devoração criativa da cultura estrangeira para produzir síntese nacional autêntica","Rejeição total de qualquer influência estrangeira na literatura nacional","Retorno às formas poéticas indígenas pré-coloniais como único caminho legítimo"],c:1,
+   e:"O <strong>Manifesto Antropófago</strong> propõe a 'devoração' criativa do estrangeiro: em vez de imitar passivamente a cultura europeia, o artista brasileiro a digere e transforma, produzindo algo radicalmente original — Transformação do Tabu em Totem. A metáfora do canibalismo cultural inverte o complexo colonial."},
+  {q:"Na análise estilística de 'Quadrilha' de Drummond, qual é o efeito semântico da transição das orações subordinadas (1º bloco) para as orações coordenadas (2º bloco)?",
+   o:["Indica progressão temporal cronológica linear dos eventos","Representa a passagem da dependência afetiva para o isolamento e o desencontro existencial","Demonstra o amadurecimento emocional dos personagens ao longo do poema","Sugere que todos os personagens encontram pares amorosos ao final"],c:1,
+   e:"A <strong>subordinação</strong> do 1º bloco — a cascata de orações encadeadas pelo pronome relativo 'que' — é um ícone sintático da dependência afetiva. A transição para a <strong>coordenação</strong> no 2º bloco simboliza a desarticulação: as pessoas estão agora 'totalmente desapartadas', cada uma lançada ao seu próprio vácuo de isolamento, morte ou clausura."},
+  {q:"O método de Franco Moretti que propõe analisar dezenas de milhares de obras literárias simultaneamente com auxílio de computadores é denominado:",
+   o:["Close Reading","Estilística Computacional","Distant Reading","Hermenêutica da Suspeita"],c:2,
+   e:"O <strong>Distant Reading</strong> de Franco Moretti propõe substituir a leitura atenta de poucos textos pela análise macroscópica de grandes corpus com auxílio de métodos quantitativos. Em vez de 'o que este texto significa?', a pergunta torna-se 'que padrões emergem de toda uma tradição literária ao longo de séculos?'. Padrões macro invisíveis à leitura individual humana."},
+  {q:"A 'Pós-Crítica', proposta por Rita Felski em The Limits of Critique (2015), é uma reação crítica a qual herança metodológica dominante nos estudos literários do séc. XX?",
+   o:["À análise estruturalista e à gramática narrativa de Greimas","Ao close reading imanentista da New Criticism americana","À hermenêutica da suspeita herdada de Marx, Freud e Nietzsche","Ao distant reading computacional e quantitativo de Moretti"],c:2,
+   e:"Rita Felski critica a <strong>hermenêutica da suspeita</strong> — o modo paranoico de leitura que busca o que o texto <em>oculta</em> (ideologia, inconsciente, vontade de poder). Ricœur a identificara em Marx, Freud e Nietzsche como 'mestres da suspeita'. Para Felski, esse método virou rotina estéril. A Pós-Crítica propõe ler pelo encantamento, pela reparação e pela construção de vínculos afetivos com os textos."}
+];
+
+// ── FUNCTIONS ────────────────────────────────────────────────────────────────
+function buildTL(){
+  const c=document.getElementById('tl-home');
+  if(!c||c.children.length)return;
+  c.innerHTML=TL.map((d,i)=>`
+<div class="tl-row rv">
+  ${i%2===0?`<div class="tl-l"></div>`:`<div class="tl-l"><div class="tl-card" onclick="openModal(${d.idx})" role="button" tabindex="0"><div class="tl-era">${d.era} · ${d.per}</div><div class="tl-name">${d.name}</div><div class="tl-desc">${d.desc}</div></div></div>`}
+  <div class="tl-c"><div class="tl-dot"></div></div>
+  ${i%2===0?`<div class="tl-r"><div class="tl-card" onclick="openModal(${d.idx})" role="button" tabindex="0"><div class="tl-era">${d.era} · ${d.per}</div><div class="tl-name">${d.name}</div><div class="tl-desc">${d.desc}</div></div></div>`:`<div class="tl-r"></div>`}
+</div>`).join('');
+  setupReveal();
+}
+
+function buildCorrentes(){
+  const c=document.getElementById('cl');
+  if(!c||c.children.length)return;
+  c.innerHTML=C.map((x,i)=>`
+<details class="cr">
+  <summary><span class="cr-num">${x.n}</span><span class="cr-name">${x.name}</span><span class="cr-per">${x.era} · ${x.per}</span><span class="cr-arr">▼</span></summary>
+  <div class="cr-body">
+    <p><strong>Foco:</strong> ${x.foco}</p>
+    <p style="margin-top:6px"><strong>Pensadores-chave:</strong> ${x.th.join(' · ')}</p>
+    <div style="margin-top:10px"><button class="btn-g" style="padding:5px 13px;font-size:.74rem" onclick="openModal(${i})">Ver conteúdo completo →</button></div>
+  </div>
+</details>`).join('');
+}
+
+function buildGloss(){
+  const c=document.getElementById('gg');
+  if(!c||c.children.length)return;
+  c.innerHTML=GL.map(g=>`
+<details class="gi" data-s="${(g.t+' '+g.d).toLowerCase()}">
+  <summary><strong>${g.t}</strong><span>+</span></summary>
+  <div class="gd">${g.d}</div>
+</details>`).join('');
+}
+
+function filterGloss(v){
+  const q=v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  document.querySelectorAll('.gi').forEach(el=>{
+    const t=el.dataset.s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    el.style.display=t.includes(q)?'':'none';
+  });
+}
+
+// ── QUIZ ─────────────────────────────────────────────────────────────────────
+let qi=0,sc=0,an=false;
+function renderQuiz(){
+  const b=document.getElementById('qb');
+  if(!b)return;
+  if(qi>=QD.length){
+    const p=Math.round(sc/QD.length*100);
+    const msg=sc>=12?'Excelente! Domínio sólido da Teoria da Literatura.':sc>=9?'Bom resultado. Revise as correntes que geraram dúvidas.':sc>=6?'Continue estudando — revise os módulos e tente novamente.':'Recomendamos revisar todos os módulos antes de tentar novamente.';
+    b.innerHTML=`<div class="qs"><span class="qs-n">${sc}/${QD.length}</span><div class="qs-m">${p}% de aproveitamento · ${msg}</div><button class="btn-p" onclick="qi=0;sc=0;an=false;renderQuiz()">Refazer Quiz</button></div>`;
+    return;
+  }
+  const q=QD[qi]; an=false;
+  b.innerHTML=`<div class="qc">Questão ${qi+1} de ${QD.length}</div>
+<div class="qpt"><div class="qpf" style="width:${Math.round(qi/QD.length*100)}%"></div></div>
+<div class="qq">${q.q}</div>
+<div class="qo-list">${q.o.map((o,i)=>`<button class="qo" onclick="answer(${i})">${String.fromCharCode(65+i)}) ${o}</button>`).join('')}</div>
+<div class="qf" id="qfb" role="alert"></div>
+<div class="qnav"><button class="btn-g" id="qnxt" style="display:none;padding:7px 18px;font-size:.8rem" onclick="qi++;an=false;renderQuiz()">${qi<QD.length-1?'Próxima →':'Ver resultado →'}</button></div>`;
+}
+function answer(i){
+  if(an)return; an=true;
+  const q=QD[qi];
+  document.querySelectorAll('.qo').forEach((o,idx)=>{o.disabled=true;if(idx===q.c)o.classList.add('correct');else if(idx===i)o.classList.add('wrong');});
+  if(i===q.c)sc++;
+  const fb=document.getElementById('qfb');
+  fb.className='qf show '+(i===q.c?'ok':'err');
+  fb.innerHTML=(i===q.c?'✓ Correto — ':'✗ Incorreto — ')+q.e;
+  const nb=document.getElementById('qnxt');
+  if(nb)nb.style.display='block';
+}
+
+// ── MODAL ─────────────────────────────────────────────────────────────────────
+function openModal(idx){
+  const x=C[idx]; if(!x)return;
+  document.getElementById('m-era').textContent=x.era;
+  document.getElementById('m-title').textContent=x.name;
+  document.getElementById('m-per').textContent=x.per+' · '+x.foco;
+  document.getElementById('m-body').innerHTML=x.body;
+  const ov=document.getElementById('ov');
+  ov.classList.add('open');
+  document.getElementById('modal-box').scrollTop=0;
+  document.body.style.overflow='hidden';
+  ov.querySelector('.mc-btn').focus();
+}
+function closeModal(){document.getElementById('ov').classList.remove('open');document.body.style.overflow='';}
+function closeOv(e){if(e.target===document.getElementById('ov'))closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+const PAGES=['home','correntes','modulos','glossario','quiz','sobre'];
+function showPage(name){
+  PAGES.forEach(p=>document.getElementById('page-'+p)?.classList.remove('active'));
+  document.getElementById('page-'+name)?.classList.add('active');
+  document.querySelectorAll('.nb').forEach(b=>{
+    const t=b.textContent.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    const n=name.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    b.classList.toggle('active',t===n||t.startsWith(n.slice(0,4)));
+  });
+  window.scrollTo({top:0,behavior:'instant'});
+  setTimeout(setupReveal,30);
+  if(name==='quiz'){qi=0;sc=0;an=false;renderQuiz();}
+  if(name==='correntes')buildCorrentes();
+  if(name==='glossario')buildGloss();
+  if(name==='home'){buildTL();animCounters();}
+}
+function switchTab(name,el){
+  document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false');});
+  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');el.setAttribute('aria-selected','true');
+  document.getElementById('tp-'+name)?.classList.add('active');
+}
+function toggleMenu(){document.getElementById('mm').classList.toggle('open');}
+
+// ── SCROLL REVEAL ─────────────────────────────────────────────────────────────
+function setupReveal(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.07,rootMargin:'-20px'});
+  document.querySelectorAll('.rv:not(.in)').forEach((el,i)=>{if(!el.style.transitionDelay)el.style.transitionDelay=(i%5*.07)+'s';io.observe(el);});
+}
+
+// ── ANIMATED COUNTERS ─────────────────────────────────────────────────────────
+function animCounter(el,target,suffix,dur){
+  if(!el)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=target+suffix;return;}
+  let s=0;
+  const step=t=>{if(!s)s=t;const p=Math.min((t-s)/dur,1);el.textContent=Math.floor((1-Math.pow(1-p,3))*target)+suffix;if(p<1)requestAnimationFrame(step);};
+  requestAnimationFrame(step);
+}
+function animCounters(){
+  const el=document.querySelector('.stats');if(!el)return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+    animCounter(document.getElementById('cn'),30,'',1300);
+    animCounter(document.getElementById('ca'),2500,'+',1700);
+    animCounter(document.getElementById('ct'),100,'+',1500);
+    io.disconnect();
+  }}),{threshold:.4});
+  io.observe(el);
+}
+
+// ── SPOTLIGHT ─────────────────────────────────────────────────────────────────
+document.querySelectorAll('.mc').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click();}});
+});
+
+// ── PROGRESS BAR ──────────────────────────────────────────────────────────────
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement;
+  const p=s.scrollHeight===s.clientHeight?0:s.scrollTop/(s.scrollHeight-s.clientHeight)*100;
+  document.getElementById('pbar').style.width=p+'%';
+},{passive:true});
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+buildTL();animCounters();setupReveal();
+</script>
+</body>
+</html>
